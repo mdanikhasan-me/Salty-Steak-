@@ -1,0 +1,50 @@
+name: Publish and verify Salty Steak website
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'index.html'
+      - 'engineering/**'
+      - 'roadmap/**'
+      - 'computer-use/**'
+      - 'ai-harness/**'
+      - 'assets/**'
+      - 'sitemap.xml'
+      - 'robots.txt'
+      - 'llms.txt'
+      - '.github/workflows/site-pages.yml'
+      - '.github/scripts/site-discovery.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: salty-steak-pages
+  cancel-in-progress: false
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Stage only public website assets
+        run: |
+          mkdir -p _site/assets
+          cp index.html 404.html sitemap.xml robots.txt llms.txt _site/
+          cp -r engineering roadmap computer-use ai-harness _site/
+          cp assets/cooking.mp4 assets/salty-steak-intro.webp assets/salty-steak-mark.svg assets/site.css assets/site.js _site/assets/
+          touch _site/.nojekyll
+      - name: Audit HTML, canonical URLs, media and internal discovery
+        run: python3 .github/scripts/site-discovery.py
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - name: Deploy Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
+      - name: Verify published HTML and sitemap
+        run: python3 .github/scripts/site-discovery.py live
