@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="docs/assets/salty-steak-mark.svg" width="124" alt="Salty Steak logo">
+  <img src="assets/salty-steak-mark.svg" width="124" alt="Salty Steak logo">
 
   <h1>Salty Steak</h1>
 

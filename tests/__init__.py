@@ -1,1 +1,0 @@
-"""Salty Steak test suite."""
