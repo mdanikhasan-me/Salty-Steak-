@@ -1,8 +1,8 @@
 <div align="center">
-  <img src="app/frontend/public/assets/salty-potato-symbol.svg" width="58" alt="Salty Steak emblem">
+  <img src="docs/assets/salty-steak-mark.svg" width="96" alt="Salty Steak">
   <h1>Salty Steak</h1>
   <p><strong>Base Steak 2.0 · by MD Anik Hasan (Sawlper)</strong></p>
-  <p>My local-first Windows AI workspace for everyday work, research, coding, and model training.</p>
+  <p>My private AI workspace for Windows. Built from the ground up to run my own models, use tools, write code, and get real work done.</p>
 
   <p>
     <img alt="Windows" src="https://img.shields.io/badge/Windows-native_desktop-38BDF8?style=flat-square&logo=windows11&logoColor=white">
@@ -14,23 +14,40 @@
     <img alt="WebView2" src="https://img.shields.io/badge/window-WebView2-F97316?style=flat-square&logo=microsoftedge&logoColor=white">
     <img alt="Source available" src="https://img.shields.io/badge/license-source_available-F472B6?style=flat-square">
   </p>
+  <p><a href="#overview">Overview</a> · <a href="#what-the-application-can-do">Capabilities</a> · <a href="#install-and-set-up-the-source">Setup</a> · <a href="#process-architecture">Architecture</a> · <a href="#where-i-want-to-take-it">Roadmap</a></p>
 </div>
-
-<p align="center">
-  <img src="docs/assets/base-steak-trainer-demo.gif" width="800" alt="A real Salty Steak session asking Base Steak 2.0 who trained it">
-</p>
-
-<p align="center"><sub>I recorded this in a fresh conversation on the installed Windows build. Base Steak generated the answer locally, without a script or overlay.</sub></p>
 
 ## Overview
 
 Salty Steak is my personal AI harness for Windows. I use it to run local models, chat, manage memory, research with sources, generate images, operate the computer, and prepare datasets for training and evaluation. Saved model versions live in the same workspace.
 
-**The model can ask. The harness decides.** The model interprets the request and proposes a job. Salty Steak owns conversation boundaries, permissions, capabilities, storage, cancellation, recovery, audit records, and verification. A model cannot grant itself a tool or declare an action successful without evidence.
+**The model can ask. The harness decides.**
+
+The model interprets the request and proposes a job. Salty Steak owns conversation boundaries, permissions, capabilities, storage, cancellation, recovery, audit records, and verification. A model cannot grant itself a tool or declare an action successful without evidence.
 
 The public repository contains the buildable harness. My model weights, tokenizers, learned adapters, private runtime binaries, datasets, credentials, chats, generated files, installed packages, and local workspace are excluded.
 
+## Why I built my own harness
 
+I use AI every day, and I wanted a setup I could keep using even when I cannot afford a hosted subscription. I wanted to choose the models, decide what they can access, and keep my conversations and working files on my computer. I also want something useful for real work beyond chatting: writing and running code, researching unfamiliar subjects, making media, and handling repetitive desktop tasks.
+
+I'm building the harness from the ground up because I want to understand what happens between a dataset and a working assistant. That includes tokenization, training, checkpoints, inference, context management, tool execution, and the desktop application itself. I want to see how those pieces fit together and be able to fix them when they break. An API call to a hosted model would leave much of that learning out.
+
+Training and using models should happen in the same workspace. When I prepare data, train or fine-tune a compatible model, evaluate it, save a version, and activate it, I want to follow the model's lineage and recovery state without switching between unrelated applications.
+
+I am a CSE student building this for myself. I expect the models I run and the hardware I own to change over time. Salty Steak should be able to change with them. I would rather maintain my own runtime adapters, workflows, and permission rules than depend on someone else's roadmap for the features I need.
+
+Owning the stack also means spending evenings fixing things like window focus and worker crashes. That's part of why I keep working on it: each failure teaches me something about the system I am trying to build.
+
+## Where I want to take it
+
+The larger goal is a personal assistant I can depend on for my own daily work and eventually for my business. I want Chat, Coding, and the computer-use workflow to share the right files and task context, so switching modes does not mean explaining the job from the beginning. Coding should feel like working in an editor, with real files, a terminal, previews, and tests. Computer use should observe the screen, act, check what changed, and recover when something goes wrong.
+
+I want to improve local model routing, persistent task memory, research accuracy and efficiency, and support for specialist models for vision, speech, images, and eventually video. Connectors, MCP support, email, calendar, and reusable automation are part of that direction. External services must have an explicit permission and data boundary; the local core should remain useful without a cloud subscription. The ambition is to keep the models, tools, and context under my control while making the assistant useful across the devices and workflows I rely on.
+
+Once the tools are stable, I plan to collect real task outcomes, build held-out evaluations, and explore reversible fine-tuning of compatible models. Farther ahead, I want the assistant to be able to propose improvements to its own harness in isolated workspaces, with tests, reviewable changes, and my approval before deployment.
+
+These are development goals. I still need to implement or verify parts of them, and I want the assistant's quality to be measured on real tasks rather than inferred from a successful demo.
 
 ## Install and set up the source
 
@@ -110,6 +127,12 @@ Do not commit model bundles, manifests containing machine-local metadata, runtim
 ## What the application can do
 
 ### Chat
+
+<p align="center">
+  <img src="docs/assets/base-steak-trainer-demo.gif" width="800" alt="A real Salty Steak session asking Base Steak 2.0 who trained it">
+</p>
+
+<p align="center"><sub>I recorded this in a fresh conversation on the installed Windows build. Base Steak generated the answer locally, without a script or overlay.</sub></p>
 
 - Separate chats with history search, folders, pins, attachments, retries, cancellation, timing, and downloadable code artifacts.
 - Instructions and generation settings are specific to each conversation. New chats do not inherit hidden preferences from unrelated chats.
@@ -264,28 +287,6 @@ Vision, diffusion, speech, embedding, and reranking models have separate role co
 ## Planned skill system
 
 I want to add skills that carry their own instructions, capability requirements, input/output contracts, validation, and reusable helpers. This should let me add workflows without putting every new task into `ChatService`. The model should still be free to reason about the particular request.
-
-## Why I built my own harness
-
-I use AI every day, and I wanted a setup I could keep using even when I cannot afford a hosted subscription. I wanted to choose the models, decide what they can access, and keep my conversations and working files on my computer. I also want something useful for real work beyond chatting: writing and running code, researching unfamiliar subjects, making media, and handling repetitive desktop tasks.
-
-I'm building the harness from the ground up because I want to understand what happens between a dataset and a working assistant. That includes tokenization, training, checkpoints, inference, context management, tool execution, and the desktop application itself. I want to see how those pieces fit together and be able to fix them when they break. An API call to a hosted model would leave much of that learning out.
-
-Training and using models should happen in the same workspace. When I prepare data, train or fine-tune a compatible model, evaluate it, save a version, and activate it, I want to follow the model's lineage and recovery state without switching between unrelated applications.
-
-I am a CSE student building this for myself. I expect the models I run and the hardware I own to change over time. Salty Steak should be able to change with them. I would rather maintain my own runtime adapters, workflows, and permission rules than depend on someone else's roadmap for the features I need.
-
-Owning the stack also means spending evenings fixing things like window focus and worker crashes. That's part of why I keep working on it: each failure teaches me something about the system I am trying to build.
-
-## Where I want to take it
-
-The larger goal is a personal assistant I can depend on for my own daily work and eventually for my business. I want Chat, Coding, and the computer-use workflow to share the right files and task context, so switching modes does not mean explaining the job from the beginning. Coding should feel like working in an editor, with real files, a terminal, previews, and tests. Computer use should observe the screen, act, check what changed, and recover when something goes wrong.
-
-I want to improve local model routing, persistent task memory, research accuracy and efficiency, and support for specialist models for vision, speech, images, and eventually video. Connectors, MCP support, email, calendar, and reusable automation are part of that direction. External services must have an explicit permission and data boundary; the local core should remain useful without a cloud subscription. The ambition is to keep the models, tools, and context under my control while making the assistant useful across the devices and workflows I rely on.
-
-Once the tools are stable, I plan to collect real task outcomes, build held-out evaluations, and explore reversible fine-tuning of compatible models. Farther ahead, I want the assistant to be able to propose improvements to its own harness in isolated workspaces, with tests, reviewable changes, and my approval before deployment.
-
-These are development goals. I still need to implement or verify parts of them, and I want the assistant's quality to be measured on real tasks rather than inferred from a successful demo.
 
 ## Public and private boundary
 
