@@ -1,1 +1,0 @@
-"""Persistent operation execution."""
