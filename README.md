@@ -1,311 +1,178 @@
 <div align="center">
-  <img src="docs/assets/salty-steak-mark.svg" width="96" alt="Salty Steak">
+  <img src="docs/assets/salty-steak-mark.svg" width="124" alt="Salty Steak logo">
+
   <h1>Salty Steak</h1>
-  <p><strong>Base Steak 2.0 · by MD Anik Hasan (Sawlper)</strong></p>
-  <p>My private AI workspace for Windows. Built from the ground up to run my own models, use tools, write code, and get real work done.</p>
+
+  <p>A local-first AI harness for Windows, built around my own models and the work I want them to do.</p>
+  <p>By MD Anik Hasan (Sawlper)</p>
 
   <p>
-    <img alt="Windows" src="https://img.shields.io/badge/Windows-native_desktop-38BDF8?style=flat-square&logo=windows11&logoColor=white">
-    <img alt="Local first" src="https://img.shields.io/badge/runtime-local_first-34D399?style=flat-square">
-    <img alt="Python" src="https://img.shields.io/badge/backend-Python-FACC15?style=flat-square&logo=python&logoColor=172554">
-    <img alt="React" src="https://img.shields.io/badge/interface-React_18-22D3EE?style=flat-square&logo=react&logoColor=082F49">
-    <img alt="Dotnet" src="https://img.shields.io/badge/native_host-.NET_8-A78BFA?style=flat-square&logo=dotnet&logoColor=white">
-    <img alt="SQLite" src="https://img.shields.io/badge/state-SQLite_WAL-60A5FA?style=flat-square&logo=sqlite&logoColor=white">
-    <img alt="WebView2" src="https://img.shields.io/badge/window-WebView2-F97316?style=flat-square&logo=microsoftedge&logoColor=white">
-    <img alt="Source available" src="https://img.shields.io/badge/license-source_available-F472B6?style=flat-square">
+    <img alt="Windows" src="https://img.shields.io/badge/Windows-Desktop-7460DB?style=flat-square&logo=windows11&logoColor=white">
+    <img alt="Local inference" src="https://img.shields.io/badge/Inference-Local-7460DB?style=flat-square">
+    <img alt="Intelligent routing" src="https://img.shields.io/badge/Routing-Intelligent-7460DB?style=flat-square">
+    <img alt="Development" src="https://img.shields.io/badge/Status-Active_development-3B3D47?style=flat-square">
   </p>
-  <p><a href="#overview">Overview</a> · <a href="#what-the-application-can-do">Capabilities</a> · <a href="#install-and-set-up-the-source">Setup</a> · <a href="#process-architecture">Architecture</a> · <a href="#where-i-want-to-take-it">Roadmap</a></p>
+
+  <p><a href="#why-i-started">Why I started</a> · <a href="#the-workspace">Workspace</a> · <a href="#engineering">Engineering</a> · <a href="#where-im-taking-it">Roadmap</a></p>
 </div>
 
-## Overview
+## Why I started
 
-Salty Steak is my personal AI harness for Windows. I use it to run local models, chat, manage memory, research with sources, generate images, operate the computer, and prepare datasets for training and evaluation. Saved model versions live in the same workspace.
+I started Salty Steak because I wanted to understand AI beyond the model itself. I use AI every day for university work, programming, research and creative projects. Eventually I want to rely on it for my own business, too. I wanted to build something I could keep using and improving regardless of which models are available or which subscriptions I can afford.
 
-**The model can ask. The harness decides.**
+There are already plenty of good harnesses. Building my own gives me the opportunity to study each part of an AI system in depth, from preparing a dataset and training a model to inference, computer use and the interface where I actually work. I can investigate why a tool fails, change the implementation and test whether the change made it better.
 
-The model interprets the request and proposes a job. Salty Steak owns conversation boundaries, permissions, capabilities, storage, cancellation, recovery, audit records, and verification. A model cannot grant itself a tool or declare an action successful without evidence.
+I want each part of Salty Steak to become good enough to compete with software built specifically for that kind of work. Research deserves its own retrieval and verification methods. Coding needs a proper development environment, and computer use needs an understanding of the operating system and the consequences of an action. Putting all of those features in one window is the easy part. Making them work reliably together is what interests me.
 
-The public repository contains the buildable harness. My model weights, tokenizers, learned adapters, private runtime binaries, datasets, credentials, chats, generated files, installed packages, and local workspace are excluded.
+The project began in January 2026. It has changed considerably as I've learned more about local inference, agent engineering and desktop development. I'm building it for the long term, so the model I'm running today should never dictate what the harness can become tomorrow.
 
-## Why I built my own harness
+> The model can ask, the harness decides, and nothing leaves the machine without my permission.
 
-I use AI every day, and I wanted a setup I could keep using even when I cannot afford a hosted subscription. I wanted to choose the models, decide what they can access, and keep my conversations and working files on my computer. I also want something useful for real work beyond chatting: writing and running code, researching unfamiliar subjects, making media, and handling repetitive desktop tasks.
+## The workspace
 
-I'm building the harness from the ground up because I want to understand what happens between a dataset and a working assistant. That includes tokenization, training, checkpoints, inference, context management, tool execution, and the desktop application itself. I want to see how those pieces fit together and be able to fix them when they break. An API call to a hosted model would leave much of that learning out.
+Salty Steak has three main modes. They organize the interface and the tools available for a task while sharing the underlying application services.
 
-Training and using models should happen in the same workspace. When I prepare data, train or fine-tune a compatible model, evaluate it, save a version, and activate it, I want to follow the model's lineage and recovery state without switching between unrelated applications.
+| Mode | What I use it for |
+| :--- | :--- |
+| **Chat** | Everyday conversation, research, working with attachments and generating or revising images. |
+| **Coding** | Programming, source artifacts and executable verification. |
+| **Solver** | Operating the computer and carrying out tasks that require observation, action and follow-up. |
 
-I am a CSE student building this for myself. I expect the models I run and the hardware I own to change over time. Salty Steak should be able to change with them. I would rather maintain my own runtime adapters, workflows, and permission rules than depend on someone else's roadmap for the features I need.
-
-Owning the stack also means spending evenings fixing things like window focus and worker crashes. That's part of why I keep working on it: each failure teaches me something about the system I am trying to build.
-
-## Where I want to take it
-
-The larger goal is a personal assistant I can depend on for my own daily work and eventually for my business. I want Chat, Coding, and the computer-use workflow to share the right files and task context, so switching modes does not mean explaining the job from the beginning. Coding should feel like working in an editor, with real files, a terminal, previews, and tests. Computer use should observe the screen, act, check what changed, and recover when something goes wrong.
-
-I want to improve local model routing, persistent task memory, research accuracy and efficiency, and support for specialist models for vision, speech, images, and eventually video. Connectors, MCP support, email, calendar, and reusable automation are part of that direction. External services must have an explicit permission and data boundary; the local core should remain useful without a cloud subscription. The ambition is to keep the models, tools, and context under my control while making the assistant useful across the devices and workflows I rely on.
-
-Once the tools are stable, I plan to collect real task outcomes, build held-out evaluations, and explore reversible fine-tuning of compatible models. Farther ahead, I want the assistant to be able to propose improvements to its own harness in isolated workspaces, with tests, reviewable changes, and my approval before deployment.
-
-These are development goals. I still need to implement or verify parts of them, and I want the assistant's quality to be measured on real tasks rather than inferred from a successful demo.
-
-## Install and set up the source
-
-The public source targets Windows 10 and 11.
-
-### Prerequisites
-
-- Python with `venv` support
-- Node.js and npm
-- .NET 8 SDK with Windows Desktop support
-- Microsoft Edge WebView2 Runtime
-- NuGet and npm access for the initial restore
-- A compatible CUDA environment for GPU inference or training
-
-### 1. Clone and install dependencies
-
-```powershell
-git clone https://github.com/mdanikhasan-me/Salty-Steak-.git
-Set-Location "Salty-Steak-"
-
-python -m venv .venv
-.venv\Scripts\python.exe -m pip install --upgrade pip
-.venv\Scripts\python.exe -m pip install -r requirements-dev.txt
-npm ci
-```
-
-`requirements-dev.txt` includes the application dependencies. The current configuration uses PyTorch with CUDA 12.8 on Windows. Adjust the dependencies before installing for CPU-only use or another CUDA version.
-
-### 2. Create machine-local configuration
-
-The repository tracks `config/defaults.toml`. Put personal paths and device settings in `config/local.toml`, which Git ignores.
-
-```toml
-[server]
-host = "127.0.0.1"
-
-[training]
-device = "cuda"
-```
-
-By default, Salty Steak stores its control database, conversations, datasets, prepared data, model versions, evaluations, model library, runtime files, artifacts, cache, and logs in `workspace/`. Git ignores the entire directory.
-
-### 3. Start the development application
-
-From the repository root, open two PowerShell terminals.
-
-```powershell
-npm run server
-```
-
-```powershell
-npm run dev
-```
-
-Vite runs the React interface and forwards API calls to the local Python service.
-
-### 4. Build the public source
-
-```powershell
-npm run build
-npm run check:python
-npm run build:hosts
-```
-
-`build:hosts` compiles the main desktop shell, structured-browser host, and UI Automation host. The result is a developer build; my installed release and private model runtimes are separate.
-
-### 5. Add a compatible local model
-
-The model registry looks for `model.json` files under `workspace/models/`. Keep each private artifact and its manifest in a separate bundle directory. The manifest uses `salty-steak-model-bundle-v1` to describe its role, local filename, expected size, SHA-256, runtime family, context policy, companion artifacts, and activation state.
-
-The registry rejects paths outside the bundle, malformed companion declarations, missing files, and size or integrity mismatches. Read `app/backend/runtime/model_bundles.py` before writing a manifest.
-
-The native GGUF path currently supports `salty_native_steak20`. A different open-weight architecture needs its own runtime adapter, tokenizer and chat-template mapping, isolated load verification, streaming, cancellation, unload, and generation acceptance checks. Renaming the runtime in a manifest will not make an incompatible GGUF work.
-
-Do not commit model bundles, manifests containing machine-local metadata, runtime binaries, weights, tokenizers, or adapters.
-
-## What the application can do
-
-### Chat
-
-<p align="center">
-  <img src="docs/assets/base-steak-trainer-demo.gif" width="800" alt="A real Salty Steak session asking Base Steak 2.0 who trained it">
-</p>
-
-<p align="center"><sub>I recorded this in a fresh conversation on the installed Windows build. Base Steak generated the answer locally, without a script or overlay.</sub></p>
-
-- Separate chats with history search, folders, pins, attachments, retries, cancellation, timing, and downloadable code artifacts.
-- Instructions and generation settings are specific to each conversation. New chats do not inherit hidden preferences from unrelated chats.
-- Instant and Cooking generation policies keep private scratch work out of the answer.
-- The Activity view displays events as the runtime and tools report them.
-- Language, vision, and image workflows can use different runtime roles.
-
-### Memory and slash commands
-
-I keep memory in three separate places. Conversation context belongs to the current chat. Global memory holds facts I explicitly save, and mission memory tracks places, objects, actions, and observations during longer computer tasks.
-
-Global memory is searchable, inspectable, and removable from the application. It uses SQLite WAL and FTS search for durable storage.
-
-Type `/` to open the command palette. The published commands are:
-
-- `/save mem`: save the current context or the note after the command to global memory.
-- `/image`: send the rest of the message to image generation.
-- `/research`: send the rest of the message to source-backed research.
-
-The composer also accepts aliases such as `/img`, `/photo`, `/search`, and `/web`.
-
-<p align="center">
-  <img src="docs/assets/slash-command-demo.gif" width="700" alt="The installed Salty Steak slash-command palette filtering to save memory">
-</p>
-
-<p align="center"><sub>I recorded this in a separate temporary chat. The demo selects `/save mem` without submitting it, so it saves no memory.</sub></p>
+The current private build uses intelligent routing. I describe the task in natural language, and the harness selects an appropriate workflow from the request, its context and available capabilities. I want switching from a conversation about an image to a request to change that image to feel as natural as asking a follow-up question.
 
 ### Research
 
-The research runner keeps a ledger of queries, source and publisher identity, extracted observations, claims, contradictions, confidence, and unanswered questions. Ten sites copying the same press release still count as one source.
+Research has its own query planning, source discovery, document extraction and evidence ledger. A source is useful when it supports a particular claim. Ten websites repeating the same press release still amount to one original source.
 
-Quick verification, ordinary research, and longer Cooking research have different budgets. A run can stop when it has enough independent evidence, when further queries stop yielding useful results, or when I cancel it.
+The ledger tracks what has been read, which claims the evidence supports, contradictions and unanswered questions. The research runner can use browser observations and document text to cover different kinds of sources. I want it to recognize gaps early and spend its time investigating them, instead of collecting pages just to reach a target number.
 
-### Agent and Windows control
+### Coding
 
-The model can request registered capabilities for files, terminal commands, apps, windows, keyboard and pointer input, screenshots, Windows UI Automation, and the isolated browser. Before executing a request, the broker checks its capability, arguments, selected mode, authority, and consequences.
+The coding backend includes a workspace for generated files and a verification path for running code. A test run can record its commands, exit codes, assertions and output, giving me something concrete to inspect when a program fails.
 
-Single actions and multi-step plans use the same invocation boundary. Before the first step runs, the harness checks plans for missing dependencies, cycles, invalid connectors, unavailable capabilities, and missing authority. Afterward it observes the requested postconditions again. A click can succeed even if the task itself fails.
+I'm developing the interface into a native-feeling coding environment with a file tree, editable source, terminal, diffs and application previews. I want to move between an explanation, an actual implementation and its running result without leaving Salty Steak.
 
-Foreground automation yields as soon as I take over the mouse or keyboard. I want to be able to use my own computer while the assistant works.
+The long-term challenge is making the assistant capable of working on unfamiliar, multi-file projects and repairing failures without changing the requirements or quietly weakening its tests.
 
-### Images and vision
+### Solver and computer use
 
-Image generation and vision use separate runtime roles. The text model prepares a render brief with the purpose, subject, composition, style, required elements, and exclusions. When I ask for an edit, the runner merges that change into the existing brief and keeps the earlier requirements.
+The automation layer supports registered capabilities for the filesystem, terminal, applications, windows, keyboard and mouse input, screenshots, accessibility inspection and browser interaction. Where structured information is available, the assistant can use it to identify the target control and its state.
 
-Vision inputs go through bounded staging, one-use permission, integrity checks, and an isolated worker. Permission to inspect an attachment does not extend to an unrelated screen capture.
+Computer use is one of my biggest engineering priorities. I want Salty Steak to excel at operating real applications, including tasks it has never seen before. That requires a reliable observation loop, fresh screen state, accurate grounding and a way to verify the result of an action before taking the next one.
 
-### Datasets, training, and versions
+The goal is to handle longer tasks with a persistent record of the objective, completed steps and recent observations. When the screen changes unexpectedly or an action has an uncertain outcome, the assistant should inspect the current state and recover. I should be able to interrupt the work and take control of my own computer at any point.
 
-The workbench imports TXT, JSONL, JSON, CSV, and Parquet. Before training, data preparation records source lineage, schema, tokenizer identity, split policy, packing, and truncation.
+### Image generation and voice
 
-Training saves recovery checkpoints. Finalization, isolated model loading, evaluation, version registration, policy checks, and promotion each have their own stage. I can train an app-native architecture, resume a compatible verified checkpoint, evaluate saved versions, or use the protected identity post-training workflow with a compatible registered runtime.
+Image generation has its own runtime and job state. A render brief carries the subject, composition and constraints from the conversation so that subsequent revisions can retain the original intent. Automatic routing needs to distinguish requests for new images from edits to an existing result.
 
-Imported inference bundles are not necessarily trainable. I want to promote checkpoints based on evaluation and compatibility checks; a folder called `final-final-really-final` is not enough.
+Vision and local dictation have separate runtime paths. I'm also working toward a voice interface that combines accurate speech recognition with expressive speech synthesis. Eventually I'd like to bring local video generation into the same environment, with dedicated models and resource management for each medium.
 
-## Software specifications
+### Memory
+
+Conversation context, retained personal memory and mission state have different purposes. The application stores them separately so that finishing a computer task doesn't turn all of its observations into permanent personal memory.
+
+Persistent storage uses SQLite, including write-ahead logging and full-text retrieval. The agent can keep a compact record of a longer task and recover relevant information without repeatedly loading its entire history into the model.
+
+I want memory to become more useful as the assistant learns about my work. That includes explicit control over what is retained, retrieval based on relevance and scope, and context that can be reused across tasks when I allow it.
+
+## Engineering
 
 <p align="center">
-  <img src="https://skillicons.dev/icons?i=windows,py,react,vite,dotnet,sqlite,pytorch" alt="Windows, Python, React, Vite, .NET, SQLite, and PyTorch" height="48">
+  <img src="https://skillicons.dev/icons?i=windows,py,react,vite,dotnet,sqlite,pytorch" height="44" alt="Windows, Python, React, Vite, .NET, SQLite and PyTorch">
 </p>
 
-### Desktop and interface
+The application separates model inference from task execution. A Python service coordinates the workspace through a loopback API. The Windows desktop host manages the native window and embedded interface, while separate workers and helpers handle model inference, browser interaction and operating-system automation.
 
-- Native host: .NET 8 Windows Forms.
-- Embedded interface: React 18 compiled with Vite and hosted in WebView2.
-- The main window handles single-instance behavior, startup state, the native bridge, DPI-aware windowing, child-process supervision, and cleanup.
-- Platform: Windows x64. The UI and automation hosts use Windows-specific APIs.
+| Component | Responsibility |
+| :--- | :--- |
+| Desktop host | Window lifecycle, WebView2 hosting, native bridge, input and child-process management. |
+| Workspace interface | Chat, coding, task activity, settings and artifact presentation. |
+| Router and orchestrator | Intent detection, workflow selection, context assembly and task state. |
+| Runtime manager | Model role selection, loading, inference, cancellation and resource management. |
+| Capability broker | Tool discovery, argument and permission checks, execution and audit records. |
+| Persistence | Conversations, memory, task checkpoints, model metadata and operation state. |
 
-### Local service and persistence
+### How a request moves through the harness
 
-- The Python application service binds to loopback only.
-- The UI communicates over local HTTP. The service rejects non-loopback server hosts.
-- Control state: SQLite with WAL, schema migration, operation reconciliation, and persistent event records.
-- Global and mission memory use separate tables with FTS retrieval.
-- Durable domains: conversations, messages, operations, datasets, prepared artifacts, training, versions, evaluations, image jobs, grants, notifications, connectors, audit records, and generated artifacts.
+```mermaid
+flowchart TD
+    A[User request] --> B[Conversation and workspace context]
+    B --> C[Intelligent routing]
+    C --> D[Local model runtime]
+    C --> E[Research workflow]
+    C --> F[Image workflow]
+    C --> G[Coding or Solver workflow]
+    D --> H[Response]
+    E --> I[Capability and permission checks]
+    F --> I
+    G --> I
+    I --> J[Tools and specialized workers]
+    J --> K[Observations and verification]
+    K --> L[Task state and artifacts]
+    L --> H
+    K -->|More work needed| C
+```
 
-### Runtime isolation
+This is a conceptual view of the request lifecycle. Individual workflows have different execution paths and may return a direct answer without invoking a tool.
 
-- Language generation runs in a persistent supervised child worker over UTF-8 JSON lines and anonymous pipes.
-- Vision and image generation have isolated workers with their own manifests and lifecycle.
-- Structured browsing uses a separate WebView2 browser host.
-- Windows accessibility uses a separate UI Automation host.
-- A dedicated worker handles elevated terminal work while the main application stays unelevated.
-- A Windows Job Object manages cleanup for native hosts and model workers.
+The router uses conversational context and available capabilities to select a workflow. The broker checks the scope and arguments of a requested tool separately from the model's assessment of intent. Task state tracks progress, cancellation and observed outcomes so the interface can report what happened.
 
-### Model registry
+### Runtime and model management
 
-- Bundle schema: `salty-steak-model-bundle-v1`.
-- Registered roles: text generation, vision-language, image generation, speech recognition, speech generation, embeddings, and reranking.
-- Routing selects one runtime per role.
-- Activation fails closed if bundle-local paths, declared sizes, SHA-256 metadata, or companion validation do not pass the integrity checks.
-- Implemented language paths: app-native SafeTensors checkpoints and the compatible private `salty_native_steak20` GGUF worker path.
+The harness organizes models by role. Language generation, vision, image generation and speech recognition have different execution requirements; speech synthesis, embeddings and reranking are also part of the model-role design.
 
-### Files and artifacts
+Model bundles describe the runtime family, required assets and integrity information. Compatibility depends on a working adapter and the actual model files. The native language paths include app-native SafeTensors checkpoints and a compatible GGUF runtime. I want to support more open-weight architectures without putting model-specific assumptions into the interface or task router.
 
-- Dataset input: TXT, JSONL, JSON, CSV, and Parquet.
-- Chat attachments support bounded local inspection of text, source, structured documents, office documents, and supported archives.
-- Complete fenced code files can be made available as byte-for-byte downloadable artifacts.
-- Image jobs and their artifacts persist, with cancellation and restart reconciliation.
+I develop on consumer hardware, so model residency and memory usage matter. I am working on context allocation using rendered-prompt token counts, preserving action and observation pairs during compaction, and avoiding unnecessary inference calls. Performance work needs to be measured with actual model files and consistent hardware settings.
 
-## How one request moves through the harness
+### Tools and interoperability
 
-1. React records the user turn in the selected conversation and sends an idempotency key, attachments, modes, and generation settings.
-2. The loopback API validates IDs, body limits, multipart data, and staged files before accepting the request.
-3. `ChatService` loads the selected conversation, budgets context, reserves room for the response, inspects bounded attachment excerpts, and retrieves relevant explicit memory if enabled.
-4. The local text runtime proposes a job: an answer, single action, plan, research, image generation, or image revision.
-5. Dispatch checks whether that route is available in the selected mode. JSON from the model alone grants no permission.
-6. The runner handles the job through research, imaging, or the capability broker and streams live events to Chat.
-7. The harness checks goal predicates against freshly observed state and records the route, timing, tokens, sources, tool results, artifacts, and completion state in the final message.
+The capability registry provides a common boundary for built-in tools. Model Context Protocol (MCP) support extends that design to external tool processes and services. The recovered engineering work includes stdio and HTTP transport, request correlation, lifecycle handling and bounded deadlines.
 
-Long Agent missions keep compact task state instead of sending every screenshot and tool response back into the chat context. The conversation and the operator's working memory have separate retention rules.
+I want skills to carry reusable instructions and the tools needed to complete a particular kind of work. Their usefulness depends on how well the harness selects them and verifies their results. A skill should not be able to expand its own permissions.
 
-## Process architecture
+Connectors are another area I plan to develop further, particularly for email, calendars, personal files and business workflows. Local inference and storage should remain independent of whether I choose to connect an external service.
 
-`Salty Steak.exe` owns the desktop window and starts the local application service. The compiled React interface runs in WebView2. Python manages the API, registry, operations, persistence, Chat, memory, research, training, imaging, and automation broker.
+### Reliability and verification
 
-The language worker communicates over anonymous pipes without opening a second inference port. Each request has an ID; streamed events and the final result use that same ID. Cancellation has a separate signal path, and the harness can retire an unresponsive worker while keeping the window alive.
+Computer actions are checked against their target, permissions and current observations. The system records actual execution evidence and distinguishes an unverified outcome from a successful one. When a mutation times out, retrying it blindly could repeat an operation that already happened.
 
-Vision, image generation, browsing, UI Automation, and elevated terminal work run separately. A broken accessibility tree should not be mistaken for a model failure, and unloading an image model should leave chat storage running.
+For coding, the same principle applies to test execution. Building a program successfully proves that it compiled. Behavioral tests are needed to establish whether it does what I asked.
 
-## Model compatibility and training paths
+Recent engineering candidates have exercised routing, context retention, cancellation, helper communication, MCP, research ledgers and browser fixtures through regression tests. Native Windows acceptance, real-model performance and broader end-to-end task evaluation remain ongoing work. I intend to judge improvements against repeatable tests on the installed application before treating them as release-ready.
 
-### App-native checkpoints
+## Model development
 
-The private workspace holds SafeTensors weights, tokenizer files, configuration, integrity metadata, and saved-version records for the trainable path. Compatible versions can be evaluated, activated in Chat, continued, recovered, and promoted through the operation system.
+Salty Steak also includes a workbench for dataset preparation, training, evaluation and model versions. The training path keeps track of prepared data, tokenizer identity, checkpoints and compatible runtime configuration.
 
-Architecture and training defaults are in `config/defaults.toml`. I put workstation-specific settings in ignored configuration.
+I want to use the assistant I'm building to improve the way I train and evaluate my own models. Once the tools and their contracts are stable, I plan to collect examples from real tasks, including failed attempts and their eventual resolutions. Held-out evaluations will help me judge whether a fine-tune actually improves the model's decisions, tool calls or recovery behavior.
 
-### Imported bundles
+A longer-term ambition is supervised self-improvement. I would like Salty Steak to propose and implement changes to its own harness in an isolated development workspace, test them and present the results for review. I will retain control over which changes are deployed.
 
-The model library treats imported bundles as immutable artifacts. Registering a bundle does not run it. Its declared runtime family needs an actual adapter, and the bundle must pass the activation checks.
+## Where I'm taking it
 
-The current native GGUF route supports the runtime family in `app/backend/runtime/salty_native.py` and its worker. To add another open-weight model family, I need an adapter for loading, warm-up, streaming generation, cancellation, unloading, runtime description, tokenizer and template behavior, and acceptance checks. Architecture-specific logic belongs in these adapters instead of the React interface or Chat router.
+My goal is for Salty Steak to become an everyday assistant that I can trust with increasingly difficult work. The current priorities are:
 
-Vision, diffusion, speech, embedding, and reranking models have separate role contracts. The app shows a role as available only when its worker and validation path exist.
+| Area | What I want to improve |
+| :--- | :--- |
+| Computer use | Accurate observation and action, unfamiliar applications, long-running missions and recovery from interruptions. |
+| Research | Broader source coverage, claim-level evidence, contradiction handling and efficient retrieval. |
+| Coding | A complete editor experience, project-wide reasoning, executable previews and stronger verification. |
+| Context and memory | Accurate token budgeting, persistent project context and reliable retrieval during long tasks. |
+| Models and media | Wider runtime support, efficient local inference, better voice and image workflows, and eventual video generation. |
+| Skills and integrations | Reusable specialist workflows, MCP tools and controlled access to personal and business services. |
+| Training | Real-task datasets, held-out evaluation, reversible fine-tuning and supervised improvement. |
+| Desktop experience | Responsive native interaction, clearer activity feedback and reliable Windows installation and recovery. |
 
-## Source-tree guide
+I expect to keep working on these areas for years. I want to learn the engineering behind each one, find where my system falls short and improve it with evidence from actual use.
 
-- `app/frontend/`: React interface, state, chat workflows, settings, Activity, memory UI, and styles.
-- `app/backend/api/`: loopback routes, upload boundaries, and response contracts.
-- `app/backend/chat/`: context assembly, routing, task state, runners, activity, goals, and verification.
-- `app/backend/runtime/`: language, vision, and image adapters plus worker clients.
-- `app/backend/automation/`: capabilities, grants, policy, audit records, files, terminal, browser, and UI Automation clients.
-- `app/backend/research/`: query loop, retrieval, source processing, activity, and evidence ledger.
-- `app/backend/memory/`: explicit global memory and mission state.
-- `app/backend/datasets/`, `training/`, `evaluation/`, `versions/`: the model-workbench lifecycle.
-- `app/desktop/native/`: main Windows/WebView2 host.
-- `app/desktop/browser/`: isolated structured-browser host.
-- `app/desktop/uia/`: isolated Windows accessibility host.
-- `config/`: safe public defaults; private overrides stay ignored.
+## Repository and license
 
-## Planned skill system
+The application is under active development. The public repository currently contains an earlier source snapshot while I prepare the newer private build for publication. The architecture and roadmap above describe the project as it is being developed; individual features should not be inferred from the age of the public checkout.
 
-I want to add skills that carry their own instructions, capability requirements, input/output contracts, validation, and reusable helpers. This should let me add workflows without putting every new task into `ChatService`. The model should still be free to reason about the particular request.
+Model weights, private runtimes, credentials, personal conversations and local workspace data are kept outside the public repository.
 
-## Public and private boundary
-
-This repository includes the application source needed to understand and build the harness. I keep weights, checkpoints, tokenizers, adapters, datasets, private runtimes, installed binaries, credentials, conversations, databases, generated artifacts, local validation evidence, editor state, and recovery bundles outside Git.
-
-The Base Steak conversation demo and the slash-command recording were made in fresh temporary chats. The first shows an actual local model response, and I deleted that conversation after recording it. The second demonstrates the command palette without saving memory.
-
-## Reconstructed Git dates
-
-I started Salty Steak in January 2026, before this repository existed. The source survived a drive failure and a move to another computer, but I lost its original local timestamps. The older January-to-August commit dates are reconstructed estimates that preserve the sequence of development. The commits and file changes are real; the timestamps are not forensic records.
-
-## License
-
-The [Salty Steak Source-Available License](LICENSE) permits viewing the source and running an unmodified copy for the uses it describes. Modification, rebranding, redistribution, sublicensing, selling, hosted-service use, or removal of attribution requires written permission from me, **MD Anik Hasan (Sawlper)**.
-
-Third-party dependencies retain their own licenses. The repository license grants no rights to private weights, checkpoints, datasets, tokenizers, runtimes, or other artifacts excluded from the repository.
-
-## Further project documentation
-
-Read the [personal assistant roadmap](docs/PERSONAL_ASSISTANT_ROADMAP.md) for current priorities, data preservation, version control, and the planned approach to fine-tuning and self-improvement. The [data and verification](docs/DATA_AND_VERIFICATION.md) document explains cleanup scopes, protected data, and the coding verification contract.
+Salty Steak is distributed under its [source-available license](LICENSE). Third-party dependencies retain their respective licenses.
 
 <p align="center"><sub>Built and maintained by MD Anik Hasan (Sawlper).</sub></p>
