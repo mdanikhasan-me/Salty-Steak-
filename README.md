@@ -20,7 +20,7 @@
 
 I started Salty Steak because I wanted to understand AI beyond the model itself. I use AI every day for university work, programming, research and creative projects. Eventually I want to rely on it for my own business, too. I wanted to build something I could keep using and improving regardless of which models are available or which subscriptions I can afford.
 
-There are already plenty of good harnesses. Building my own gives me the opportunity to study each part of an AI system in depth, from preparing a dataset and training a model to inference, computer use and the interface where I actually work. I can investigate why a tool fails, change the implementation and test whether the change made it better.
+Building my own harness gives me the opportunity to study each part of an AI system in depth, from preparing a dataset and training a model to inference, computer use and the interface where I actually work. I can investigate why a tool fails, change the implementation and test whether the change made it better.
 
 I want each part of Salty Steak to become good enough to compete with software built specifically for that kind of work. Research deserves its own retrieval and verification methods. Coding needs a proper development environment, and computer use needs an understanding of the operating system and the consequences of an action. Putting all of those features in one window is the easy part. Making them work reliably together is what interests me.
 
@@ -38,7 +38,7 @@ Salty Steak has three main modes. They organize the interface and the tools avai
 | **Coding** | Programming, source artifacts and executable verification. |
 | **Solver** | Operating the computer and carrying out tasks that require observation, action and follow-up. |
 
-The current private build uses intelligent routing. I describe the task in natural language, and the harness selects an appropriate workflow from the request, its context and available capabilities. I want switching from a conversation about an image to a request to change that image to feel as natural as asking a follow-up question.
+The current private build uses intelligent routing. I describe a task in natural language and the harness chooses a workflow from the request, its context and available capabilities. Clear requests can take a deterministic fast path; a local model classifier handles cases that require more interpretation. Research, image generation and memory no longer need dedicated commands. A follow-up about an existing image should carry forward the original brief and the requested changes.
 
 ### Research
 
@@ -124,7 +124,7 @@ The harness organizes models by role. Language generation, vision, image generat
 
 Model bundles describe the runtime family, required assets and integrity information. Compatibility depends on a working adapter and the actual model files. The native language paths include app-native SafeTensors checkpoints and a compatible GGUF runtime. I want to support more open-weight architectures without putting model-specific assumptions into the interface or task router.
 
-I develop on consumer hardware, so model residency and memory usage matter. I am working on context allocation using rendered-prompt token counts, preserving action and observation pairs during compaction, and avoiding unnecessary inference calls. Performance work needs to be measured with actual model files and consistent hardware settings.
+I develop on an RTX 3070 with 8 GB of VRAM. My current language-model experiments include a Bonsai 27B-class runtime, so model residency and memory usage matter. The recovered engineering work includes rendered-prompt token counting and caching, along with context compaction that retains action and observation pairs. I want to reduce unnecessary inference calls and measure time to first token, generation throughput and peak memory with actual model files under consistent hardware settings.
 
 ### Tools and interoperability
 
@@ -140,7 +140,20 @@ Computer actions are checked against their target, permissions and current obser
 
 For coding, the same principle applies to test execution. Building a program successfully proves that it compiled. Behavioral tests are needed to establish whether it does what I asked.
 
-Recent engineering candidates have exercised routing, context retention, cancellation, helper communication, MCP, research ledgers and browser fixtures through regression tests. Native Windows acceptance, real-model performance and broader end-to-end task evaluation remain ongoing work. I intend to judge improvements against repeatable tests on the installed application before treating them as release-ready.
+### Recent engineering and validation
+
+The December R256 recovery and subsequent engineering candidate cover changes to route selection, task cancellation, observation freshness, context retention, helper communication, SQLite retrieval and the research ledger. The MCP changes also bound exchanges by a deadline, check request correlation and reject malformed frames.
+
+| Check | Result |
+| :--- | :--- |
+| Recovered baseline integrity | All 208 selected files matched the original integrity manifest. |
+| Python compilation | All 171 recovered modules compiled. |
+| Regression suite | Final run: 61/61 passed. The preceding run passed 60/61 after an intermittent browser screenshot failure. |
+| Application service | The local backend served its health endpoint and compiled frontend assets. |
+| MCP | Tested with real stdio subprocesses and loopback HTTP peers. |
+| Native Windows and production inference | Full rebuild, desktop acceptance and real-model GPU performance testing remain open. |
+
+These checks concern a recovered engineering candidate validated on Linux, not a certification of the installed Windows release. Live browser navigation was blocked by administrator policy during that validation, and the token-count tests used a deterministic fixture. I intend to judge changes against repeatable tasks on the actual Windows application before calling them release-ready.
 
 ## Model development
 
@@ -169,7 +182,7 @@ I expect to keep working on these areas for years. I want to learn the engineeri
 
 ## Repository and license
 
-The application is under active development. The public repository currently contains an earlier source snapshot while I prepare the newer private build for publication. The architecture and roadmap above describe the project as it is being developed; individual features should not be inferred from the age of the public checkout.
+The application is under active development. As of December 2026, the public repository contains an earlier source snapshot while I prepare the newer private build for publication. This README describes the current project and its development direction. The public source will be updated separately.
 
 Model weights, private runtimes, credentials, personal conversations and local workspace data are kept outside the public repository.
 
