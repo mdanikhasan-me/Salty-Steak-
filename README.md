@@ -17,7 +17,7 @@
 </div>
 
 <p align="center">
-  <img src="assets/salty-steak-intro.webp" width="100%" alt="Salty Steak — animated introduction">
+  <img src="https://raw.githubusercontent.com/mdanikhasan-me/Salty-Steak-/77a7121707ad10ad57702fc62ec4438735c2a4a8/assets/salty-steak-intro.webp" width="100%" alt="Salty Steak — animated introduction">
 </p>
 
 
