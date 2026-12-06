@@ -31,7 +31,7 @@ def disk(u):
     rel=urlsplit(u).path[len(urlsplit(BASE).path):]
     return ROOT/(rel+"index.html")
 def check():
-    urls=paths(); assert len(urls)==len(set(urls))==5
+    urls=paths(); assert len(urls)==len(set(urls))==6
     docs={}; digests={}; titles=set()
     for u in urls:
         assert u.startswith(BASE)
@@ -71,7 +71,19 @@ def live():
         b=fetch(u+"?rev="+expected["pages"][u][:12]);d=Doc(b.decode())
         assert d.canon==[u] and d.h1==1 and hashlib.sha256(b).hexdigest()==expected["pages"][u],u
         print("LIVE 200",u)
-    assert b"<urlset" in fetch(BASE+"sitemap.xml")
+    sitemap=(ROOT/"sitemap.xml").read_bytes()
+    for agent in ("SaltySteak-Discovery-Audit", "Googlebot", "bingbot"):
+        with urlopen(Request(BASE+"sitemap.xml",headers={"User-Agent":agent,"Cache-Control":"no-cache"}),timeout=20) as r:
+            raw=r.read(); assert r.status==200 and r.url==BASE+"sitemap.xml"
+            assert r.headers.get_content_type() in ("application/xml","text/xml")
+            assert raw==sitemap and ET.fromstring(raw).tag=="{"+NS["s"]+"}urlset",agent
+            assert [n.text for n in ET.fromstring(raw).findall("s:url/s:loc",NS)]==paths(),agent
+            assert "noindex" not in r.headers.get("X-Robots-Tag","").lower(),agent
+            print("SITEMAP HTTP 200, valid XML, six exact canonical URLs:",agent)
+    assert Doc(fetch(BASE).decode()).meta.get("google-site-verification"), "Google ownership tag missing"
+    for asset in ("film-poster.jpg","social-preview.jpg"):
+        assert fetch(BASE+"assets/"+asset).startswith(b"\xff\xd8"),asset
+    print("PASS: Google tag retained and raster previews publicly available")
     print("PASS: public sitemap and deployed page hashes")
 if __name__=="__main__":
     (live if len(sys.argv)>1 and sys.argv[1]=="live" else check)()

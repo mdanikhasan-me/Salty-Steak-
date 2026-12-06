@@ -6,6 +6,7 @@ on:
       - 'index.html'
       - 'engineering/**'
       - 'roadmap/**'
+      - 'watch/**'
       - 'computer-use/**'
       - 'ai-harness/**'
       - 'assets/**'
@@ -36,10 +37,16 @@ jobs:
         run: |
           mkdir -p _site/assets
           cp index.html 404.html sitemap.xml robots.txt llms.txt _site/
-          cp -r engineering roadmap computer-use ai-harness _site/
+          cp -r engineering roadmap computer-use ai-harness watch _site/
           cp assets/cooking.mp4 assets/salty-steak-intro.webp assets/salty-steak-mark.svg assets/site.css assets/site.js _site/assets/
           cp 8b40e9b51ddc4fe39ba864a57d06e319.txt _site/
           touch _site/.nojekyll
+      - name: Generate raster previews from unchanged uploaded MP4
+        run: |
+          if ! command -v ffmpeg >/dev/null; then sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg; fi
+          ffmpeg -hide_banner -loglevel error -y -ss 14.4 -i _site/assets/cooking.mp4 -frames:v 1 -vf scale=1280:720 -q:v 2 _site/assets/film-poster.jpg
+          ffmpeg -hide_banner -loglevel error -y -i _site/assets/film-poster.jpg -frames:v 1 -vf 'scale=1120:630,pad=1200:630:40:0:color=0x151419' -q:v 2 _site/assets/social-preview.jpg
+          test -s _site/assets/film-poster.jpg && test -s _site/assets/social-preview.jpg
       - name: Audit HTML, canonical URLs, media and internal discovery
         run: python3 .github/scripts/site-discovery.py
       - uses: actions/configure-pages@v5

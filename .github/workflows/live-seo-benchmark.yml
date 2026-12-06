@@ -11,7 +11,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        page: [home, engineering, roadmap, computer-use, ai-harness]
+        page: [home, engineering, roadmap, computer-use, ai-harness, watch]
     runs-on: ubuntu-latest
     steps:
       - uses: actions/setup-node@v4
