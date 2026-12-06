@@ -29,6 +29,11 @@ jobs:
           if [ "$PAGE" != home ]; then url="$url$PAGE/"; fi
           npx lighthouse "$url" --chrome-flags="--headless --no-sandbox" --only-categories=seo,accessibility,performance,best-practices --output=json --output-path="reports/$PAGE.json" --quiet
           node -e 'const f=require("./reports/"+process.env.PAGE+".json"); console.log("MEASURED", JSON.stringify({page:process.env.PAGE, url:f.finalDisplayedUrl, scores:Object.fromEntries(Object.entries(f.categories).map(([k,v])=>[k,v.score===null?null:Math.round(v.score*100)])),metrics:Object.fromEntries(["largest-contentful-paint","cumulative-layout-shift","total-blocking-time","first-contentful-paint","speed-index"].map(k=>[k,f.audits[k]?.numericValue])), failures:Object.fromEntries(Object.entries(f.categories).map(([k,v])=>[k,v.auditRefs.filter(a=>a.weight>0&&f.audits[a.id]?.score!==null&&f.audits[a.id]?.score<1).map(a=>({id:a.id,score:f.audits[a.id].score,display:f.audits[a.id].displayValue}))]))})); if(f.runtimeError) process.exit(1)'
+      - name: Report rendering bottlenecks and transferred resources
+        env:
+          PAGE: ${{ matrix.page }}
+        run: |
+          node -e 'const f=require("./reports/"+process.env.PAGE+".json"); const a=f.audits; console.log("PROFILE",JSON.stringify({page:process.env.PAGE,mainThread:a["mainthread-work-breakdown"]?.details?.items,bootup:a["bootup-time"]?.details?.items,longTasks:a["long-tasks"]?.details?.items,requests:a["network-requests"]?.details?.items?.map(x=>({url:x.url,bytes:x.transferSize,type:x.resourceType}))}))'
       - uses: actions/upload-artifact@v4
         if: always()
         with:
