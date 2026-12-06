@@ -1,3 +1,4 @@
+# Project-local crawler guidance; actual robots enforcement is at the hostname root.
 User-agent: *
 Allow: /
 Sitemap: https://mdanikhasan-me.github.io/Salty-Steak-/sitemap.xml

@@ -1,10 +1,12 @@
 # Salty Steak
 
-> A local-first Windows AI harness by MD Anik Hasan (Sawlper), started January 2026. The public repository contains an earlier source snapshot; the newer private build is in active development.
+> A source-available local-first Windows desktop AI harness for local models, coding, research and computer use by MD Anik Hasan (Sawlper), started January 2026. The public repository contains an earlier source snapshot; the newer private build is in active development.
 
 - [Project overview](https://mdanikhasan-me.github.io/Salty-Steak-/): purpose, workspace modes and interactive conceptual routing examples.
 - [Engineering](https://mdanikhasan-me.github.io/Salty-Steak-/engineering/): system architecture, model compatibility, capability broker, memory, MCP and reported recovery validation.
 - [Development roadmap](https://mdanikhasan-me.github.io/Salty-Steak-/roadmap/): computer use, research, coding, voice, media, skills, training and remaining work.
+- [Windows computer-use design](https://mdanikhasan-me.github.io/Salty-Steak-/computer-use/): Solver, permissions, observations, postconditions and evaluation limits.
+- [Local AI harness evaluation guide](https://mdanikhasan-me.github.io/Salty-Steak-/ai-harness/): selection criteria, repeatable comparison protocol and license distinction.
 - [Repository](https://github.com/mdanikhasan-me/Salty-Steak-): source-available code and project documentation.
 - [Creator portfolio](https://mdanikhasan.com/): MD Anik Hasan.
 
