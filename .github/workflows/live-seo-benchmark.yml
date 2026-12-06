@@ -1,0 +1,57 @@
+name: Salty Steak live SEO benchmark
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/live-seo-benchmark.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  lighthouse:
+    strategy:
+      fail-fast: false
+      matrix:
+        page: [home, engineering, roadmap, computer-use, ai-harness]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Measure public mobile page
+        env:
+          PAGE: ${{ matrix.page }}
+        run: |
+          npm install --no-save lighthouse@12.8.2
+          mkdir -p reports
+          url='https://mdanikhasan-me.github.io/Salty-Steak-/'
+          if [ "$PAGE" != home ]; then url="$url$PAGE/"; fi
+          npx lighthouse "$url" --chrome-flags="--headless --no-sandbox" --only-categories=seo,accessibility,performance,best-practices --output=json --output-path="reports/$PAGE.json" --quiet
+          node -e 'const f=require("./reports/"+process.env.PAGE+".json"); console.log("MEASURED", JSON.stringify({page:process.env.PAGE, url:f.finalDisplayedUrl, scores:Object.fromEntries(Object.entries(f.categories).map(([k,v])=>[k,v.score===null?null:Math.round(v.score*100)])),metrics:Object.fromEntries(["largest-contentful-paint","cumulative-layout-shift","total-blocking-time","first-contentful-paint","speed-index"].map(k=>[k,f.audits[k]?.numericValue])), failures:Object.fromEntries(Object.entries(f.categories).map(([k,v])=>[k,v.auditRefs.filter(a=>a.weight>0&&f.audits[a.id]?.score!==null&&f.audits[a.id]?.score<1).map(a=>({id:a.id,score:f.audits[a.id].score,display:f.audits[a.id].displayValue}))]))})); if(f.runtimeError) process.exit(1)'
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: lighthouse-${{ matrix.page }}
+          path: reports/
+  live-transport:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Test HTTP and media byte ranges
+        run: |
+          python3 - <<'PY'
+          import urllib.request as u, urllib.error as e, json, re
+          base="https://mdanikhasan-me.github.io/Salty-Steak-/"
+          paths=["", "engineering/", "roadmap/", "computer-use/", "ai-harness/", "sitemap.xml", "llms.txt", "robots.txt", "assets/cooking.mp4", "assets/site.css", "assets/site.js", "does-not-exist-seo-test/"]
+          for path in paths:
+            url=base+path
+            req=u.Request(url,headers={"User-Agent":"SaltySteakSEOAudit","Range":"bytes=0-1023"} if path.endswith(".mp4") else {"User-Agent":"SaltySteakSEOAudit"})
+            try:
+              with u.urlopen(req,timeout=20) as r:
+                out={"path":path,"status":r.status,"type":r.headers.get("Content-Type"),"length":r.headers.get("Content-Length"),"range":r.headers.get("Content-Range"),"xrobots":r.headers.get("X-Robots-Tag"),"final":r.url}
+                b=r.read(1024 if path.endswith(".mp4") else 250000)
+                if path.endswith(".mp4"):out["mp4_signature"]=b[4:8].decode(errors="replace")
+                print("TRANSPORT",json.dumps(out))
+            except e.HTTPError as err:print("TRANSPORT",json.dumps({"path":path,"status":err.code}))
+          try:
+            with u.urlopen("https://mdanikhasan-me.github.io/robots.txt",timeout=15) as r:print("ROOT_ROBOTS",r.status,r.read(5000).decode(errors="replace"))
+          except e.HTTPError as err:print("ROOT_ROBOTS",err.code)
+          PY
