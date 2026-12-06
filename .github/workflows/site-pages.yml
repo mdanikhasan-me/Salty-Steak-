@@ -12,6 +12,8 @@ on:
       - 'sitemap.xml'
       - 'robots.txt'
       - 'llms.txt'
+      - '8b40e9b51ddc4fe39ba864a57d06e319.txt'
+      - '.github/scripts/indexnow.py'
       - '.github/workflows/site-pages.yml'
       - '.github/scripts/site-discovery.py'
   workflow_dispatch:
@@ -36,6 +38,7 @@ jobs:
           cp index.html 404.html sitemap.xml robots.txt llms.txt _site/
           cp -r engineering roadmap computer-use ai-harness _site/
           cp assets/cooking.mp4 assets/salty-steak-intro.webp assets/salty-steak-mark.svg assets/site.css assets/site.js _site/assets/
+          cp 8b40e9b51ddc4fe39ba864a57d06e319.txt _site/
           touch _site/.nojekyll
       - name: Audit HTML, canonical URLs, media and internal discovery
         run: python3 .github/scripts/site-discovery.py
@@ -48,3 +51,7 @@ jobs:
         uses: actions/deploy-pages@v4
       - name: Verify published HTML and sitemap
         run: python3 .github/scripts/site-discovery.py live
+
+      - name: Notify IndexNow after verified publication
+        continue-on-error: true
+        run: python3 .github/scripts/indexnow.py
