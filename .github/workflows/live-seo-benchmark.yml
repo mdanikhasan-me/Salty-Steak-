@@ -1,13 +1,15 @@
 name: Salty Steak live SEO benchmark
 on:
-  push:
+  workflow_run:
+    workflows: ['Publish and verify Salty Steak website']
+    types: [completed]
     branches: [main]
-    paths: ['.github/workflows/live-seo-benchmark.yml']
   workflow_dispatch:
 permissions:
   contents: read
 jobs:
   lighthouse:
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
     strategy:
       fail-fast: false
       matrix:
@@ -33,6 +35,7 @@ jobs:
           name: lighthouse-${{ matrix.page }}
           path: reports/
   live-transport:
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     steps:
       - name: Test HTTP and media byte ranges
@@ -40,7 +43,7 @@ jobs:
           python3 - <<'PY'
           import urllib.request as u, urllib.error as e, json, re
           base="https://mdanikhasan-me.github.io/Salty-Steak-/"
-          paths=["", "engineering/", "roadmap/", "computer-use/", "ai-harness/", "sitemap.xml", "llms.txt", "robots.txt", "assets/cooking.mp4", "assets/site.css", "assets/site.js", "does-not-exist-seo-test/"]
+          paths=["", "engineering/", "roadmap/", "computer-use/", "ai-harness/", "watch/", "sitemap.xml", "llms.txt", "robots.txt", "assets/cooking.mp4", "assets/site.css", "assets/site.js", "does-not-exist-seo-test/"]
           for path in paths:
             url=base+path
             req=u.Request(url,headers={"User-Agent":"SaltySteakSEOAudit","Range":"bytes=0-1023"} if path.endswith(".mp4") else {"User-Agent":"SaltySteakSEOAudit"})
