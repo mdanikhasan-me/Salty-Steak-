@@ -3,7 +3,7 @@
 
   <h1>Salty Steak</h1>
 
-  <p>A local-first AI harness for Windows, built around my own models and the work I want them to do.</p>
+  <p>A local-first Windows AI desktop harness for local models, research, coding and computer use.</p>
   <p>By MD Anik Hasan (Sawlper) · <a href="https://mdanikhasan-me.github.io/Salty-Steak-/">Project website</a> · <a href="https://mdanikhasan.com/">Portfolio</a></p>
 
   <p>
@@ -20,6 +20,12 @@
   <img src="https://raw.githubusercontent.com/mdanikhasan-me/Salty-Steak-/77a7121707ad10ad57702fc62ec4438735c2a4a8/assets/salty-steak-intro.webp" width="100%" alt="Salty Steak — animated introduction">
 </p>
 
+
+## What is Salty Steak?
+
+Salty Steak is a local-first AI harness and Windows desktop application for running local language models, researching, coding and computer use. Its Chat, Coding and Solver modes share an intelligent router, a capability broker and persistent task state. The project is source-available and the latest private build is still in development.
+
+[Project website](https://mdanikhasan-me.github.io/Salty-Steak-/) · [Computer use on Windows](https://mdanikhasan-me.github.io/Salty-Steak-/computer-use/) · [AI harness evaluation guide](https://mdanikhasan-me.github.io/Salty-Steak-/ai-harness/) · [Engineering validation](https://mdanikhasan-me.github.io/Salty-Steak-/engineering/#verification)
 
 ## Why I started
 
