@@ -16,6 +16,11 @@
   <p><a href="#why-i-started">Why I started</a> · <a href="#the-workspace">Workspace</a> · <a href="#engineering">Engineering</a> · <a href="#where-im-taking-it">Roadmap</a></p>
 </div>
 
+<p align="center">
+  <img src="assets/salty-steak-intro.webp" width="100%" alt="Salty Steak — animated introduction">
+</p>
+
+
 ## Why I started
 
 I started Salty Steak because I wanted to understand AI beyond the model itself. I use AI every day for university work, programming, research and creative projects. Eventually I want to rely on it for my own business, too. I wanted to build something I could keep using and improving regardless of which models are available or which subscriptions I can afford.
