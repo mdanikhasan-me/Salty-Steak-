@@ -4,7 +4,7 @@
   <h1>Salty Steak</h1>
 
   <p>A local-first AI harness for Windows, built around my own models and the work I want them to do.</p>
-  <p>By MD Anik Hasan (Sawlper)</p>
+  <p>By MD Anik Hasan (Sawlper) · <a href="https://mdanikhasan-me.github.io/Salty-Steak-/">Project website</a> · <a href="https://mdanikhasan.com/">Portfolio</a></p>
 
   <p>
     <img alt="Windows" src="https://img.shields.io/badge/Windows-Desktop-7460DB?style=flat-square&logo=windows11&logoColor=white">

@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://mdanikhasan-me.github.io/Salty-Steak-/sitemap.xml
