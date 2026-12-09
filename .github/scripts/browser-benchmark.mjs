@@ -5,7 +5,7 @@ const configs={"low-mobile":[360,800,6,true],"mid-mobile":[390,844,4,true],"tabl
 const [width,height,cpu,mobile]=configs[profile],browser=await chromium.launch({channel:"chrome",headless:true,args:["--no-sandbox","--enable-unsafe-swiftshader"]});
 const base="https://mdanikhasan-me.github.io/Salty-Steak-/";
 fs.mkdirSync("browser-reports",{recursive:true});let failed=0;const all=[];
-for(const slug of ["","engineering/","roadmap/","computer-use/","ai-harness/","watch/"]){
+for(const slug of ["","engineering/","roadmap/","computer-use/","ai-harness/","watch/","benchmarks/"]){
 const name=slug.replace("/","")||"home",ctx=await browser.newContext({viewport:{width,height},deviceScaleFactor:mobile?2:1,isMobile:mobile,hasTouch:mobile,colorScheme:"dark"}),page=await ctx.newPage(),errors=[],r={name,profile,width,height,cpu,errors};page.on("pageerror",e=>errors.push(String(e)));
 try{
 const session=await ctx.newCDPSession(page);await session.send("Emulation.setCPUThrottlingRate",{rate:cpu});

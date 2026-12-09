@@ -39,4 +39,4 @@ for page in ROOT.rglob("index.html"):
     preload='<link rel="preload" href="'+prefix+'assets/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>'
     s=s.replace(link,preload+"<style>"+local_css+"</style>")
     page.write_text(s)
-print("PERFORMANCE BUILD: self-hosted two original fonts, inlined shared CSS on six pages")
+print("PERFORMANCE BUILD: self-hosted two original fonts, inlined shared CSS on all canonical pages")

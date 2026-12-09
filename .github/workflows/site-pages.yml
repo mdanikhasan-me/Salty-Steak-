@@ -38,6 +38,8 @@ jobs:
           test -s _site/assets/film-poster.jpg && test -s _site/assets/social-preview.jpg
       - name: Prepare local fonts and critical CSS
         run: python3 .github/scripts/prepare-performance.py
+      - name: Verify public agent benchmark fixtures
+        run: python3 _site/benchmarks/check.py self-test
       - name: Audit HTML, canonical URLs, media and internal discovery
         run: python3 .github/scripts/site-discovery.py
       - uses: actions/configure-pages@v5

@@ -13,7 +13,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        page: [home, engineering, roadmap, computer-use, ai-harness, watch]
+        page: [home, engineering, roadmap, computer-use, ai-harness, watch, benchmarks]
         device: [mobile, desktop]
     runs-on: ubuntu-24.04
     steps:
@@ -51,7 +51,7 @@ jobs:
           python3 - <<'PY'
           import urllib.request as u, urllib.error as e, json, re
           base="https://mdanikhasan-me.github.io/Salty-Steak-/"
-          paths=["", "engineering/", "roadmap/", "computer-use/", "ai-harness/", "watch/", "sitemap.xml", "llms.txt", "robots.txt", "assets/cooking.mp4", "assets/site.css", "assets/site.js", "does-not-exist-seo-test/"]
+          paths=["", "engineering/", "roadmap/", "computer-use/", "ai-harness/", "watch/", "benchmarks/", "benchmarks/tasks.json", "benchmarks/check.py", "sitemap.xml", "llms.txt", "robots.txt", "assets/cooking.mp4", "assets/site.css", "assets/site.js", "does-not-exist-seo-test/"]
           for path in paths:
             url=base+path
             req=u.Request(url,headers={"User-Agent":"SaltySteakSEOAudit","Range":"bytes=0-1023"} if path.endswith(".mp4") else {"User-Agent":"SaltySteakSEOAudit"})

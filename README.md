@@ -33,6 +33,10 @@ Salty Steak is a local-first AI harness and Windows desktop application for runn
 
 [Model and tool questions](https://mdanikhasan-me.github.io/Salty-Steak-/engineering/#runtime-questions) · [Local AI harness questions](https://mdanikhasan-me.github.io/Salty-Steak-/ai-harness/#practical-questions) · [Desktop automation questions](https://mdanikhasan-me.github.io/Salty-Steak-/computer-use/#automation-questions)
 
+## Run the agent evaluation kit
+
+[Download the benchmark kit](https://mdanikhasan-me.github.io/Salty-Steak-/benchmarks/) to test eight synthetic file tasks with your own AI agent. The Python checker verifies exact file outputs and unexpected files, without executing agent-generated code or calling an AI service. The kit is not a published performance result for the private Salty Steak application.
+
 ## Why I started
 
 I started Salty Steak because I wanted to understand AI beyond the model itself. I use AI every day for university work, programming, research and creative projects. Eventually I want to rely on it for my own business, too. I wanted to build something I could keep using and improving regardless of which models are available or which subscriptions I can afford.

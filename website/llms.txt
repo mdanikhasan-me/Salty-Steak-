@@ -36,3 +36,5 @@ Questions and answers:
 - https://mdanikhasan-me.github.io/Salty-Steak-/engineering/#local-runtime-checklist : model loading, latency, memory, context and offline testing.
 - https://mdanikhasan-me.github.io/Salty-Steak-/ai-harness/#safety-checklist : permission, tool validation and external API safety tests.
 - https://mdanikhasan-me.github.io/Salty-Steak-/computer-use/#desktop-agent-benchmark : task completion and verification metrics.
+
+- [AI agent benchmark kit](https://mdanikhasan-me.github.io/Salty-Steak-/benchmarks/): eight deterministic file-output tasks, Python setup and verifier, limitations and reproducible method. No Salty Steak application results are claimed.

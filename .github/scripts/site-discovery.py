@@ -31,13 +31,16 @@ def disk(u):
     rel=urlsplit(u).path[len(urlsplit(BASE).path):]
     return ROOT/(rel+"index.html")
 def check():
-    urls=paths(); assert len(urls)==len(set(urls))==6
-    docs={}; digests={}; titles=set()
+    urls=paths(); assert len(urls)==len(set(urls)) and len(urls)>=7
+    docs={}; digests={}; titles=set(); descriptions=set()
     for u in urls:
         assert u.startswith(BASE)
         b=disk(u).read_bytes(); d=Doc(b.decode()); docs[u]=d; digests[u]=hashlib.sha256(b).hexdigest()
         assert d.canon==[u] and d.h1==1 and d.title and d.title not in titles and d.schemas, u
         titles.add(d.title)
+        description=d.meta.get("description","")
+        assert description and description not in descriptions, u
+        descriptions.add(description)
         assert "noindex" not in d.meta.get("robots","").lower() and d.meta.get("description"),u
         assert d.meta.get("og:url")==u,u
         for l in d.links:
@@ -50,6 +53,7 @@ def check():
             t=urljoin(u,link).split("#")[0].split("?")[0]
             if t in docs and t not in reached: reached.add(t);pending.append(t)
     assert reached==set(urls), "Unreachable canonical pages"
+    assert (ROOT/"benchmarks/tasks.json").is_file() and (ROOT/"benchmarks/check.py").is_file()
     assert (ROOT/"assets/cooking.mp4").stat().st_size==18168562
     assert (ROOT/"assets/salty-steak-mark.svg").is_file()
     assert (ROOT/"assets/site.css").is_file() and (ROOT/"assets/site.js").is_file()
@@ -79,7 +83,7 @@ def live():
             assert raw==sitemap and ET.fromstring(raw).tag=="{"+NS["s"]+"}urlset",agent
             assert [n.text for n in ET.fromstring(raw).findall("s:url/s:loc",NS)]==paths(),agent
             assert "noindex" not in r.headers.get("X-Robots-Tag","").lower(),agent
-            print("SITEMAP HTTP 200, valid XML, six exact canonical URLs:",agent)
+            print("SITEMAP HTTP 200, valid XML, all exact canonical URLs:",agent)
     assert Doc(fetch(BASE).decode()).meta.get("google-site-verification"), "Google ownership tag missing"
     for asset in ("film-poster.jpg","social-preview.jpg"):
         assert fetch(BASE+"assets/"+asset).startswith(b"\xff\xd8"),asset
