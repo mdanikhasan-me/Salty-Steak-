@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="assets/salty-steak-mark.svg" width="124" alt="Salty Steak logo">
+  <img src="website/assets/salty-steak-mark.svg" width="124" alt="Salty Steak logo">
 
   <h1>Salty Steak</h1>
 
@@ -17,13 +17,13 @@
 </div>
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/mdanikhasan-me/Salty-Steak-/77a7121707ad10ad57702fc62ec4438735c2a4a8/assets/salty-steak-intro.webp" width="100%" alt="Salty Steak — animated introduction">
+  <img src="website/assets/salty-steak-intro.webp" width="100%" alt="Salty Steak — animated introduction">
 </p>
 
 
 ## What is Salty Steak?
 
-Salty Steak is a local-first AI harness and Windows desktop application for running local language models, researching, coding and computer use. Its Chat, Coding and Solver modes share an intelligent router, a capability broker and persistent task state. The project is source-available and the latest private build is still in development.
+Salty Steak is a local-first AI harness and Windows desktop application for running local language models, researching, coding and computer use. Its Chat, Coding and Solver modes share an intelligent router, a capability broker and persistent task state. The project is in active development and its latest build is private.
 
 [Project website](https://mdanikhasan-me.github.io/Salty-Steak-/) · [Computer use on Windows](https://mdanikhasan-me.github.io/Salty-Steak-/computer-use/) · [AI harness evaluation guide](https://mdanikhasan-me.github.io/Salty-Steak-/ai-harness/) · [Engineering validation](https://mdanikhasan-me.github.io/Salty-Steak-/engineering/#verification)
 
@@ -193,7 +193,7 @@ I expect to keep working on these areas for years. I want to learn the engineeri
 
 ## Repository and license
 
-The application is under active development. As of December 2026, the public repository contains an earlier source snapshot while I prepare the newer private build for publication. This README describes the current project and its development direction. The public source will be updated separately.
+The application is under active development. As of December 2026, the public repository contains the project website and documentation while I prepare the newer private build for publication. This README describes the current project and its development direction. Application source is not included in the current repository tree.
 
 Model weights, private runtimes, credentials, personal conversations and local workspace data are kept outside the public repository.
 

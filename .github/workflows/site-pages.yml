@@ -3,17 +3,7 @@ on:
   push:
     branches: [main]
     paths:
-      - 'index.html'
-      - 'engineering/**'
-      - 'roadmap/**'
-      - 'watch/**'
-      - 'computer-use/**'
-      - 'ai-harness/**'
-      - 'assets/**'
-      - 'sitemap.xml'
-      - 'robots.txt'
-      - 'llms.txt'
-      - '8b40e9b51ddc4fe39ba864a57d06e319.txt'
+      - 'website/**'
       - '.github/scripts/indexnow.py'
       - '.github/workflows/site-pages.yml'
       - '.github/scripts/site-discovery.py'
@@ -36,11 +26,8 @@ jobs:
       - uses: actions/checkout@v4
       - name: Stage only public website assets
         run: |
-          mkdir -p _site/assets
-          cp index.html 404.html sitemap.xml robots.txt llms.txt _site/
-          cp -r engineering roadmap computer-use ai-harness watch _site/
-          cp assets/cooking.mp4 assets/salty-steak-intro.webp assets/salty-steak-mark.svg assets/site.css assets/site.js _site/assets/
-          cp 8b40e9b51ddc4fe39ba864a57d06e319.txt _site/
+          mkdir -p _site
+          cp -a website/. _site/
           touch _site/.nojekyll
       - name: Generate raster previews from unchanged uploaded MP4
         run: |
