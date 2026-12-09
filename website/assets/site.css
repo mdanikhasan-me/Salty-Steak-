@@ -91,3 +91,30 @@ body.steak-home main,body.steak-article main{background:transparent}
 .steak-article .content p,.steak-article .content li{color:var(--ink)}
 @media(max-width:760px){.steak-article .articlehead h1{max-width:100%;font-size:clamp(48px,11vw,80px)}.steak-article[data-art="knife"] .articlehead h1{font-size:clamp(45px,10vw,72px)}.steak-perspective-grid{opacity:.65}}
 @media(prefers-reduced-motion:reduce){.steak-perspective-grid{transition:none}}
+
+/* Brand motion uses the original skillet and terminal vector paths. */
+.brand .steak-brand-mark{width:36px;height:36px;flex:none;overflow:visible;display:block}
+.steak-brand-mark .steak-logo-pan,.steak-brand-mark .steak-logo-terminal{transform-box:view-box;transform-origin:50% 47%;transition:transform 460ms cubic-bezier(.2,.75,.24,1)}
+.steak-brand-mark .steak-logo-terminal{transform-origin:50% 66%}
+@media(hover:hover) and (pointer:fine){.brand:hover .steak-logo-pan{transform:translateY(-12px) rotate(-7deg)}.brand:hover .steak-logo-terminal{transform:translateY(3px) scale(1.035,.965)}.brand:hover{text-decoration:none}}
+.brand:focus-visible .steak-logo-pan{transform:translateY(-12px) rotate(-7deg)}
+.brand:focus-visible .steak-logo-terminal{transform:translateY(3px) scale(1.035,.965)}
+@media(prefers-reduced-motion:reduce){.steak-brand-mark .steak-logo-pan,.steak-brand-mark .steak-logo-terminal{transform:none!important;transition:none!important}}
+/* One palette for all pages: violet for controls, red for brand emphasis,
+   ember orange for cooking art and warm highlights. */
+body.steak-home,body.steak-article{--paper:#100e15!important;--steak-bg:#100e15!important;--ink:#f9f5ef!important;--sub:#c2bac9!important;--violet:#bc9dff!important;--steak-red:#ff6054!important;--purple:#a487f4;--ember:#f5a15d;--dark:#100e15!important;--hover-surface:#32273e!important;--hover-ink:#fff7f1!important;--active-surface:#7050be!important;--active-ink:#fff!important}
+body.steak-home[data-steak-theme="light"],body.steak-article[data-steak-theme="light"]{--paper:#f5f0eb!important;--steak-bg:#f5f0eb!important;--ink:#231b2b!important;--sub:#5d5367!important;--violet:#6541ac!important;--steak-red:#bc302b!important;--purple:#6541ac;--ember:#a34e1d;--dark:#f5f0eb!important;--hover-surface:#e8dff0!important;--hover-ink:#231b2b!important;--active-surface:#6944b2!important}
+body.steak-home .button,body.steak-article .button{background:#704dc5;color:#fff;border-color:#704dc5;transition:background .22s,color .22s,transform .22s}
+body.steak-home .button:hover,body.steak-article .button:hover{background:#5737a6;color:#fff;transform:translateY(-1px)}
+body.steak-home .navlinks a[aria-current=page],body.steak-article .navlinks a[aria-current=page]{color:var(--violet)}
+body.steak-home .hero h1 em{color:var(--steak-red)}
+body.steak-home .steak-metric:nth-child(2) strong,body.steak-article .steak-metric:nth-child(2) strong{color:var(--violet)}
+body.steak-home .steak-metric:nth-child(3) strong,body.steak-article .steak-metric:nth-child(3) strong{color:var(--ember)}
+body.steak-home .intro-film,body.steak-home .film,body.steak-home .film video{background:#100e15}
+body.steak-home[data-steak-theme="light"] .intro-film,body.steak-home[data-steak-theme="light"] .film{background:#100e15}
+body.steak-article .article-art::after{opacity:.22}
+body.steak-article .articlehead,body.steak-article .watch-hero{isolation:isolate}
+body.steak-article .articlehead>h1,body.steak-article .articlehead>p,body.steak-article .watch-hero>h1,body.steak-article .watch-hero>p{z-index:1;position:relative;visibility:visible;opacity:1}
+body.steak-article .article-art{z-index:0}
+body.steak-article[data-art="steak"] .articlehead h1{max-width:54%;font-size:clamp(50px,7vw,115px)}
+@media(max-width:760px){body.steak-article[data-art="steak"] .articlehead h1{max-width:100%;font-size:clamp(46px,10vw,78px)}}
