@@ -149,3 +149,27 @@ body.steak-article .article-art::after{opacity:.12}
 body.steak-home[data-steak-theme="light"] .intro-film,body.steak-home[data-steak-theme="light"] .film,body.steak-home[data-steak-theme="light"] .film video{background:#0b0a0a}
 @media(max-width:800px){.steak-appearance{order:2}.steak-appearance summary{width:38px;height:38px}}
 @media(prefers-reduced-motion:reduce){.steak-appearance summary,.steak-appearance-options button{transition:none}}
+
+/* One animated sun/moon toggle. The icon depicts the active mode. */
+.steak-theme-toggle{background:none;border:0;flex:none;display:grid;place-items:center;width:44px;height:44px;color:var(--ink);cursor:pointer;border-radius:50%;transition:background .24s,color .24s}
+.steak-theme-toggle svg{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round;overflow:visible}
+.steak-theme-toggle svg g{transform-origin:14px 14px;transition:transform .48s cubic-bezier(.2,.75,.2,1),opacity .3s ease}
+.steak-theme-toggle .theme-sun{opacity:0;transform:rotate(-100deg) scale(.25)}
+.steak-theme-toggle .theme-moon{opacity:1;transform:rotate(0) scale(1)}
+body[data-steak-theme="light"] .steak-theme-toggle .theme-sun{opacity:1;transform:rotate(0) scale(1)}
+body[data-steak-theme="light"] .steak-theme-toggle .theme-moon{opacity:0;transform:rotate(100deg) scale(.25)}
+.steak-theme-toggle:hover{color:var(--violet);background:var(--hover-surface)}
+.steak-theme-toggle:active svg{transform:scale(.88)}
+.steak-home .button .icon,.steak-article .button .icon,.footlinks .icon{transition:transform .24s ease}
+.steak-home .button:hover .icon,.steak-article .button:hover .icon{transform:translateX(4px)}
+.footlinks a:hover .icon{transform:translate(2px,-2px)}
+/* Separate mobile art slot */
+@media(max-width:900px){
+body.steak-article .articlehead,body.steak-article .watch-hero{min-height:0!important;display:flex;flex-direction:column;justify-content:flex-start;align-items:stretch;gap:20px;padding:40px var(--pad) 38px}
+body.steak-article .articlehead>h1,body.steak-article .watch-hero>h1{order:0;max-width:100%;margin:0;overflow-wrap:anywhere;font-size:clamp(42px,10vw,82px);line-height:1}
+body.steak-article .article-art{position:relative;inset:auto;order:1;width:100%;height:clamp(245px,67vw,460px);z-index:0}
+body.steak-article .articlehead>p,body.steak-article .watch-hero>p{order:2;max-width:65ch;margin:0}
+body.steak-article .article-art::after{display:none}
+.steak-theme-toggle{order:2}
+}
+@media(prefers-reduced-motion:reduce){.steak-theme-toggle svg g,.steak-theme-toggle,.footlinks .icon{transition:none!important}}
