@@ -55,3 +55,28 @@ body.steak-article[data-steak-theme="light"]{--paper:#f3ede5;--ink:#211919;--sub
 @media(max-width:760px){.steak-article .articlehead,.steak-article .watch-hero{min-height:680px;justify-content:space-between;padding-top:48px;padding-bottom:32px}.steak-article .articlehead h1,.steak-article .watch-hero h1{max-width:100%;font-size:clamp(56px,13vw,90px)}.steak-article .articlehead>p,.steak-article .watch-hero>p{max-width:100%;margin-top:0}.steak-article .article-art::after{background:linear-gradient(0deg,var(--paper),transparent 35%),linear-gradient(180deg,var(--paper),transparent 23%);opacity:.65}.steak-article .articlebody{display:block;padding-top:35px}.steak-article .toc{position:static;display:flex;flex-direction:row;overflow:auto;gap:20px;margin-bottom:45px;padding:8px 0;scrollbar-width:thin}.steak-article .toc a{flex:none;max-width:190px;white-space:normal}.steak-article .road-row{grid-template-columns:1fr}.steak-article .nav{min-height:66px}.steak-article .navlinks{background:var(--paper)}.steak-article .watch-hero{min-height:530px}}
 @media(max-width:640px){.steak-article .theme-switch{order:2}.steak-article .menu{order:3;margin-left:0}.steak-article .navlinks{order:4}.steak-article .navlinks a{border:0}}
 ::selection{background:#e63a32;color:white}
+
+/* Shared accessible interaction colors, independent of the old violet palette. */
+body.steak-home,body.steak-article{--hover-surface:#292322;--hover-ink:#fff4ef;--active-surface:#e13a32;--active-ink:#fff}
+body.steak-home[data-steak-theme="light"],body.steak-article[data-steak-theme="light"]{--hover-surface:#e1d6ca;--hover-ink:#211919;--active-surface:#b82520;--active-ink:#fff}
+.steak-home .lab .choice:not([aria-pressed="true"]):hover,.steak-home .lab .flow button:not([aria-pressed="true"]):hover{background:var(--hover-surface)!important;color:var(--hover-ink)!important}
+.steak-home .lab .choice[aria-pressed="true"],.steak-home .lab .flow button[aria-pressed="true"]{background:var(--active-surface)!important;color:var(--active-ink)!important}
+.steak-home .lab .choice:focus:not(:focus-visible),.steak-home .lab .flow button:focus:not(:focus-visible){outline:none}
+.steak-home .lab .choice:focus-visible,.steak-home .lab .flow button:focus-visible{outline:2px solid var(--steak-red);outline-offset:3px}
+.steak-home .steak-title{display:block}
+.steak-article .content h2{scroll-margin-top:24px}
+.steak-article .content a:hover,.steak-home .text-link:hover{color:var(--violet);text-decoration:underline}
+.steak-author{color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.13em}
+.steak-benchmark{padding-block:clamp(65px,9vw,140px)}
+.steak-benchmark h2{font-size:clamp(40px,6vw,90px);line-height:.96;letter-spacing:-.07em;font-weight:800;margin-bottom:30px}
+.steak-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,4vw,70px);margin:36px 0 25px}
+.steak-metric{min-width:0}
+.steak-metric strong{display:block;font-size:clamp(44px,7vw,112px);line-height:.95;letter-spacing:-.075em;color:var(--steak-red,var(--violet));font-weight:800}
+.steak-metric p{margin-top:12px;color:var(--sub);font-size:clamp(15px,1.4vw,20px)}
+.steak-benchmark .evidence-note{font-size:17px;line-height:1.6;color:var(--sub);max-width:75ch;margin:18px 0}
+.steak-article .content .steak-metrics{gap:22px}
+.steak-article .content .steak-metric strong{font-size:clamp(42px,5vw,78px)}
+.steak-home .navlinks,.steak-article .navlinks{min-width:0}
+@media(max-width:1000px){.steak-home .navlinks,.steak-article .navlinks{gap:12px}}
+@media(max-width:800px){.steak-home .navlinks,.steak-article .navlinks{display:none;width:100%;order:4;flex-direction:column;align-items:stretch;gap:0}.steak-home .navlinks.open,.steak-article .navlinks.open{display:flex}.steak-home .menu,.steak-article .menu{display:grid;place-items:center;margin-left:auto;min-width:40px;min-height:40px;order:3}.steak-home .theme-switch,.steak-article .theme-switch{order:2}.steak-home .nav,.steak-article .nav{flex-wrap:wrap}.steak-home .navlinks a,.steak-article .navlinks a{padding:12px 0;border:0}.steak-home .hero h1{max-width:100%}}
+@media(max-width:600px){.steak-metrics{gap:14px;grid-template-columns:1fr}.steak-metric{display:grid;grid-template-columns:minmax(100px,.65fr) 1fr;align-items:center;gap:15px}.steak-metric p{margin:0}.steak-metric strong{font-size:clamp(48px,12vw,70px)}}
