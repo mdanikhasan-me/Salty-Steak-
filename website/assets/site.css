@@ -127,3 +127,25 @@ body.steak-home .button:hover,body.steak-article .button:hover{background:#b7292
 body.steak-home .navlinks a[aria-current=page],body.steak-article .navlinks a[aria-current=page]{color:var(--steak-red)}
 body.steak-home .intro-film,body.steak-home .film,body.steak-home .film video{background:#0b0a0a}
 body.steak-home .theme-switch,body.steak-article .theme-switch{display:none!important}
+
+/* System-aware theme control. Both themes use a deliberate material palette,
+   with red primary, warm orange heat and purple reflected accents. */
+body.steak-home[data-steak-theme="light"],body.steak-article[data-steak-theme="light"]{--paper:#f5f0eb!important;--steak-bg:#f5f0eb!important;--ink:#241c24!important;--sub:#655660!important;--violet:#6540ae!important;--steak-red:#b92b28!important;--purple:#704ab4;--ember:#a94a20;--dark:#f5f0eb!important;--hover-surface:#e6dce7!important;--hover-ink:#241c24!important;--active-surface:#b72b28!important;--active-ink:#fff!important;color-scheme:light}
+body.steak-home[data-steak-theme="dark"],body.steak-article[data-steak-theme="dark"]{--violet:#c0a4fa!important;--purple:#a487f4;--ember:#f1a15e}
+body.steak-home .lab .choice:not([aria-pressed="true"]):hover,body.steak-home .lab .flow button:not([aria-pressed="true"]):hover{background:var(--hover-surface)!important;color:var(--hover-ink)!important}
+.steak-appearance{position:relative;flex:none;color:var(--ink);font:13px/1.3 Arial,Helvetica,sans-serif;z-index:12}
+.steak-appearance summary{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;list-style:none;cursor:pointer;background:transparent;color:var(--ink);transition:background .2s,color .2s,transform .2s}
+.steak-appearance summary::-webkit-details-marker{display:none}
+.steak-appearance summary:hover,.steak-appearance[open] summary{color:var(--violet);background:var(--hover-surface);transform:rotate(-10deg)}
+.steak-appearance summary svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.steak-appearance .sun,.steak-appearance .moon{display:none}
+body[data-steak-preference="light"] .steak-appearance .sun,body[data-steak-preference="dark"] .steak-appearance .moon{display:block}
+body[data-steak-preference="light"] .steak-appearance .system,body[data-steak-preference="dark"] .steak-appearance .system{display:none}
+.steak-appearance-options{position:absolute;top:calc(100% + 8px);right:0;min-width:140px;padding:5px;border-radius:12px;background:var(--paper);box-shadow:0 8px 35px #0003;border:1px solid color-mix(in srgb,var(--ink) 12%,transparent);display:flex;flex-direction:column}
+.steak-appearance-options button{border:0;background:transparent;color:var(--ink);text-align:left;padding:10px 14px;border-radius:8px;font:inherit;cursor:pointer;transition:background .18s,color .18s}
+.steak-appearance-options button:hover{background:var(--hover-surface);color:var(--hover-ink)}
+.steak-appearance-options button[aria-pressed=true]{background:color-mix(in srgb,var(--violet) 17%,var(--paper));color:var(--violet);font-weight:700}
+body.steak-article .article-art::after{opacity:.12}
+body.steak-home[data-steak-theme="light"] .intro-film,body.steak-home[data-steak-theme="light"] .film,body.steak-home[data-steak-theme="light"] .film video{background:#0b0a0a}
+@media(max-width:800px){.steak-appearance{order:2}.steak-appearance summary{width:38px;height:38px}}
+@media(prefers-reduced-motion:reduce){.steak-appearance summary,.steak-appearance-options button{transition:none}}
