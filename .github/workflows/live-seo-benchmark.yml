@@ -14,21 +14,24 @@ jobs:
       fail-fast: false
       matrix:
         page: [home, engineering, roadmap, computer-use, ai-harness, watch]
+        device: [mobile, desktop]
     runs-on: ubuntu-latest
     steps:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: Measure public mobile page
+      - name: Measure public page
         env:
           PAGE: ${{ matrix.page }}
+          DEVICE: ${{ matrix.device }}
         run: |
           npm install --no-save lighthouse@12.8.2
           mkdir -p reports
           url='https://mdanikhasan-me.github.io/Salty-Steak-/'
           if [ "$PAGE" != home ]; then url="$url$PAGE/"; fi
-          npx lighthouse "$url" --chrome-flags="--headless --no-sandbox" --only-categories=seo,accessibility,performance,best-practices --output=json --output-path="reports/$PAGE.json" --quiet
-          node -e 'const f=require("./reports/"+process.env.PAGE+".json"); console.log("MEASURED", JSON.stringify({page:process.env.PAGE, url:f.finalDisplayedUrl, scores:Object.fromEntries(Object.entries(f.categories).map(([k,v])=>[k,v.score===null?null:Math.round(v.score*100)])),metrics:Object.fromEntries(["largest-contentful-paint","cumulative-layout-shift","total-blocking-time","first-contentful-paint","speed-index"].map(k=>[k,f.audits[k]?.numericValue])), failures:Object.fromEntries(Object.entries(f.categories).map(([k,v])=>[k,v.auditRefs.filter(a=>a.weight>0&&f.audits[a.id]?.score!==null&&f.audits[a.id]?.score<1).map(a=>({id:a.id,score:f.audits[a.id].score,display:f.audits[a.id].displayValue}))]))})); if(f.runtimeError) process.exit(1)'
+          flags=(); if [ "$DEVICE" = desktop ]; then flags+=(--preset=desktop); fi
+          npx lighthouse "$url" "${flags[@]}" --chrome-flags="--headless --no-sandbox" --only-categories=seo,accessibility,performance,best-practices --output=json --output-path="reports/$PAGE.json" --quiet
+          node -e 'const f=require("./reports/"+process.env.PAGE+".json"); console.log("MEASURED", JSON.stringify({page:process.env.PAGE, device:process.env.DEVICE, url:f.finalDisplayedUrl, scores:Object.fromEntries(Object.entries(f.categories).map(([k,v])=>[k,v.score===null?null:Math.round(v.score*100)])),metrics:Object.fromEntries(["largest-contentful-paint","cumulative-layout-shift","total-blocking-time","first-contentful-paint","speed-index"].map(k=>[k,f.audits[k]?.numericValue])), failures:Object.fromEntries(Object.entries(f.categories).map(([k,v])=>[k,v.auditRefs.filter(a=>a.weight>0&&f.audits[a.id]?.score!==null&&f.audits[a.id]?.score<1).map(a=>({id:a.id,score:f.audits[a.id].score,display:f.audits[a.id].displayValue}))]))})); if(f.runtimeError) process.exit(1)'
       - name: Report rendering bottlenecks and transferred resources
         env:
           PAGE: ${{ matrix.page }}
@@ -37,7 +40,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: lighthouse-${{ matrix.page }}
+          name: lighthouse-${{ matrix.page }}-${{ matrix.device }}
           path: reports/
   live-transport:
     if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
@@ -63,3 +66,27 @@ jobs:
             with u.urlopen("https://mdanikhasan-me.github.io/robots.txt",timeout=15) as r:print("ROOT_ROBOTS",r.status,r.read(5000).decode(errors="replace"))
           except e.HTTPError as err:print("ROOT_ROBOTS",err.code)
           PY
+
+  browser:
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
+    strategy:
+      fail-fast: false
+      matrix:
+        profile: [low-mobile, mid-mobile, tablet, desktop, large-desktop]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save playwright@1.56.1
+      - run: npx playwright install --with-deps chromium
+      - name: Verify rendered pages and measure animation
+        env:
+          PROFILE: ${{ matrix.profile }}
+        run: node .github/scripts/browser-benchmark.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: browser-${{ matrix.profile }}
+          path: browser-reports/

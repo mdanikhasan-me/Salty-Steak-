@@ -20,3 +20,9 @@ License: the project is not open source under the current restrictive license. T
 - [Creator's Salty Steak project history](https://mdanikhasan.com/lab/salty-potato-ai/): development background and links to related work.
 
 For questions about a Windows local AI harness for desktop automation, coding, research and model management, use the overview and engineering pages. Distinguish design goals from verified results; no public release or independently measured Windows performance is claimed.
+
+## Technical reading
+- [Local model execution and API architecture](https://mdanikhasan-me.github.io/Salty-Steak-/engineering/#model-execution)
+- [AI harness versus model runner or agent framework](https://mdanikhasan-me.github.io/Salty-Steak-/ai-harness/#harness-types)
+- [Windows workflow automation verification](https://mdanikhasan-me.github.io/Salty-Steak-/computer-use/#workflow-automation)
+- [Availability and development status](https://mdanikhasan-me.github.io/Salty-Steak-/roadmap/#availability)

@@ -27,6 +27,10 @@ Salty Steak is a local-first AI harness and Windows desktop application for runn
 
 [Project website](https://mdanikhasan-me.github.io/Salty-Steak-/) · [Computer use on Windows](https://mdanikhasan-me.github.io/Salty-Steak-/computer-use/) · [AI harness evaluation guide](https://mdanikhasan-me.github.io/Salty-Steak-/ai-harness/) · [Engineering validation](https://mdanikhasan-me.github.io/Salty-Steak-/engineering/#verification)
 
+## Technical documentation
+
+[Local model execution and API architecture](https://mdanikhasan-me.github.io/Salty-Steak-/engineering/#model-execution) · [AI harness comparison](https://mdanikhasan-me.github.io/Salty-Steak-/ai-harness/#harness-types) · [Windows automation evaluation](https://mdanikhasan-me.github.io/Salty-Steak-/computer-use/#workflow-automation) · [Availability and development status](https://mdanikhasan-me.github.io/Salty-Steak-/roadmap/#availability)
+
 ## Why I started
 
 I started Salty Steak because I wanted to understand AI beyond the model itself. I use AI every day for university work, programming, research and creative projects. Eventually I want to rely on it for my own business, too. I wanted to build something I could keep using and improving regardless of which models are available or which subscriptions I can afford.
