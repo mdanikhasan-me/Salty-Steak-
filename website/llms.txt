@@ -31,3 +31,8 @@ Questions and answers:
 - https://mdanikhasan-me.github.io/Salty-Steak-/engineering/#runtime-questions
 - https://mdanikhasan-me.github.io/Salty-Steak-/ai-harness/#practical-questions
 - https://mdanikhasan-me.github.io/Salty-Steak-/computer-use/#automation-questions
+
+## Reproducible evaluation guides
+- https://mdanikhasan-me.github.io/Salty-Steak-/engineering/#local-runtime-checklist : model loading, latency, memory, context and offline testing.
+- https://mdanikhasan-me.github.io/Salty-Steak-/ai-harness/#safety-checklist : permission, tool validation and external API safety tests.
+- https://mdanikhasan-me.github.io/Salty-Steak-/computer-use/#desktop-agent-benchmark : task completion and verification metrics.

@@ -172,22 +172,46 @@ for(const [x,y] of [[-56,-3],[34,23]]){g.save();g.translate(x,y);g.rotate(-.25);
 L("M-132 40 Q-104 91 0 98 Q85 99 131 42","#a68fae",2);for(let i=0;i<7;i++)ellipse(-42+i*14,90,3,3,"#c5a9ba");ellipse(0,76,14,7,"#b8a2b8");ellipse(0,76,9,4,"#4a374e");L("M-144 11 H-166 V29 H-143 M144 11 H166 V29 H144","#bdbdbd",5);
 }
 function knife(){
-g.save();g.rotate(-.13);
-ellipse(0,37,185,102,"#413a45");ellipse(0,20,184,104,grad(-150,-65,150,123,[[0,"#8e91a5"],[.19,"#e7e4db"],[.38,"#fff6e5"],[.70,"#c9c6c7"],[1,"#655b75"]]));
-ellipse(0,17,174,94,"#d6d3cc");ellipse(0,16,155,80,grad(-110,-62,110,100,[[0,"#9696a3"],[.28,"#e7e0d3"],[.68,"#f3e9d8"],[1,"#aeabb1"]]));
-L("M-151 -10 Q-106 -72 7 -76 Q98 -76 153 -20","#f9f3e7",2);L("M-151 45 Q0 128 150 45","#8c8999",3);
-function cut(x,y,angle,n,scale){g.save();g.translate(x,y);g.rotate(angle);g.scale(scale,scale);
-const top="M-55 -21 Q-61 -39 -41 -51 Q-23 -60 0 -51 Q31 -55 48 -32 Q58 -20 47 -6 Q17 14 -20 4 Q-43 3 -55 -21Z";
-const face="M-55 -21 Q-43 3 -20 4 Q17 14 47 -6 L50 21 Q37 45 7 44 Q-24 39 -42 24 Q-56 9 -55 -21Z";
-ellipse(-1,25,61,30,"#8b777b");
-P(face,grad(-50,-14,40,43,[[0,"#4c2927"],[.20,"#9c4940"],[.45,"#d86d65"],[.8,"#9e4445"],[1,"#4c2827"]]));
-const inner="M-48 -9 Q-36 5 -18 10 Q16 20 41 4 L43 19 Q28 38 6 36 Q-20 32 -36 19 Q-48 8 -48 -9Z";
-P(inner,grad(-42,-2,40,32,[[0,"#ad4148"],[.27,"#d97071"],[.5,"#f59d92"],[.76,"#e37b78"],[1,"#a53947"]]));
-g.save();g.clip(new Path2D(inner));seed=711+n*17;for(let i=0;i<180;i++){const xx=rand()*91-48,yy=rand()*46-9;L("M"+xx+" "+yy+" l"+(3+rand()*7)+" "+(1+rand()*3),i%4?"#ac4f5355":"#ffd1ab",.6+rand()*.7)}g.restore();
-P(top,grad(-50,-55,40,6,[[0,"#cb8b4d"],[.19,"#955034"],[.41,"#4a271f"],[.68,"#7e432a"],[1,"#ac6640"]]));
-g.save();g.clip(new Path2D(top));seed=621+n*13;for(let i=0;i<230;i++){let xx=rand()*114-57,yy=rand()*69-56;ellipse(xx,yy,.7+rand()*1.6,.5+rand(),i%5?"#3c251e":"#e2a76b")}for(let i=-60;i<80;i+=19)L("M"+i+" -63 l47 70","#251b18",3.3);g.restore();
-L("M-53 -21 Q-41 0 -20 4 Q17 14 45 -6","#d9a16b",2);L("M-39 24 Q-10 46 34 35","#4f2b2a",2);g.restore()}
-cut(79,-32,-.31,0,1.03);cut(43,-14,-.24,1,1.04);cut(3,7,-.14,2,1.04);cut(-39,26,-.02,3,1);cut(-80,38,.12,4,.91);g.restore()
+g.save();g.rotate(-.08);
+// Slightly elliptical, dark stoneware. A restrained rim keeps the eye on the food.
+ellipse(0,28,184,111,"#201e24");
+ellipse(0,17,184,112,grad(-150,-82,120,126,[[0,"#87808b"],[.25,"#5a5763"],[.52,"#44424d"],[.79,"#78727e"],[1,"#2c2933"]]));
+ellipse(0,14,174,102,"#4b4852");
+ellipse(0,12,158,87,grad(0,-76,0,104,[[0,"#28272e"],[.30,"#45424b"],[.70,"#58515b"],[1,"#3a3741"]]));
+L("M-169 -12 Q-142 -91 -24 -96 Q110 -109 168 -18","#aaa3ab",2.2);
+L("M-164 52 Q-91 135 54 113 Q132 102 168 48","#827983",1.8);
+// Each piece shares the same broad cross-section: browned perimeter, a narrow
+// grey-brown transition band, warm rose centre and irregular muscle grain.
+// Slices are turned onto the broad cut surface, not stacked into a log.
+function strip(x,y,angle,length,width,n){
+ g.save();g.translate(x,y);g.rotate(angle);g.scale(length/112,width/42);
+ const shape="M-54 -14 C-48 -23 -31 -22 -17 -19 Q-7 -18 5 -21 C24 -26 44 -20 53 -12 Q59 -6 54 6 C49 18 35 22 14 19 Q-5 15 -21 21 C-36 24 -49 17 -55 8 Q-60 -3 -54 -14Z";
+ const lean="M-49 -11 C-42 -19 -30 -17 -18 -15 Q-4 -13 7 -17 C23 -21 43 -16 49 -9 Q53 -4 49 5 C44 14 32 17 14 15 Q-4 12 -21 17 C-34 19 -44 13 -50 5 Q-54 -3 -49 -11Z";
+ const pink="M-44 -8 C-36 -14 -27 -12 -15 -11 Q-3 -9 8 -13 C23 -17 38 -12 44 -6 Q47 0 42 6 C34 12 24 12 13 11 Q-3 8 -20 13 C-31 15 -40 9 -44 3 Q-48 -2 -44 -8Z";
+ // Contact shadow and thick seared side wall.
+ ellipse(1,8,60,27,"#211c22");
+ g.save();g.translate(0,7);P(shape,grad(-48,-20,50,24,[[0,"#6c3826"],[.25,"#37231d"],[.62,"#82472c"],[1,"#39251f"]]));g.restore();
+ P(shape,grad(-45,-18,50,20,[[0,"#c48a52"],[.2,"#70412b"],[.46,"#39251e"],[.76,"#9a5834"],[1,"#5a2e22"]]));
+ P(lean,grad(-42,-14,44,16,[[0,"#b17c69"],[.33,"#a56659"],[.75,"#c28a76"],[1,"#976054"]]));
+ P(pink,grad(-42,-10,42,12,[[0,"#c96068"],[.22,"#ef9a93"],[.48,"#d9757e"],[.72,"#f1a5a0"],[1,"#bc5363"]]));
+ g.save();g.clip(new Path2D(pink));seed=881+n*19;
+ for(let i=0;i<115;i++){const xx=rand()*100-50,yy=rand()*36-18;L("M"+xx+" "+yy+" q"+(2+rand()*3)+" "+(rand()*2-1)+" "+(5+rand()*6)+" "+(rand()*3-1.5),i%5?"#9e45534a":"#ffcfb9",.4+rand()*.65)}
+ L("M-40 -6 Q-24 -1 -9 -5 T18 -7 Q30 -7 40 -3","#f5b2a1",1.1);
+ g.restore();
+ // Irregular fat seam, char speckles and a few highlights rather than repeated grill stripes.
+ L("M-52 -10 C-42 -20 -31 -18 -16 -16 Q-7 -14 5 -18 C22 -24 37 -18 46 -13","#e2b184",1.7);
+ g.save();g.clip(new Path2D(shape));seed=617+n*43;
+ for(let i=0;i<90;i++){const xx=rand()*114-57,yy=rand()*44-22;if(Math.abs(yy)>13||Math.abs(xx)>47)ellipse(xx,yy,.45+rand()*.9,.45+rand()*.5,i%4?"#40271f":"#e9ad69")}
+ g.restore();g.restore()
+}
+// A compact fan with actual gaps between slices, broad faces unobscured.
+// All five pieces fit within the plate, with modest differences in cut width.
+strip(49,-48,-.46,147,39,0);
+strip(28,-23,-.39,161,43,1);
+strip(5,3,-.30,166,45,2);
+strip(-20,30,-.20,158,43,3);
+strip(-50,56,-.08,131,35,4);
+g.restore()
 }
 function embers(){seed=552;for(let i=0;i<140;i++){const x=rand()*340-170,y=rand()*100+10,r=rand()*10+1;ellipse(x,y,r,r*(.3+rand()*.6),["#333","#777","#aaa","#ddd"][Math.floor(rand()*4)])}}
 function resize(){const b=canvas.getBoundingClientRect(),nw=Math.max(1,Math.round(b.width)),nh=Math.max(1,Math.round(b.height));if(nw===W&&nh===H)return;W=nw;H=nh;dpr=Math.min(devicePixelRatio||1,1.5);cell=W<760?3.5:4;row=cell*1.42;canvas.width=Math.round(W*dpr);canvas.height=Math.round(H*dpr);c.setTransform(dpr,0,0,dpr,0,0);cache.width=canvas.width;cache.height=canvas.height;cc.setTransform(dpr,0,0,dpr,0,0);sample.width=Math.ceil(W/cell)*2;sample.height=Math.ceil(H/row)*2;draw()}
