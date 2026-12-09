@@ -118,3 +118,12 @@ body.steak-article .articlehead>h1,body.steak-article .articlehead>p,body.steak-
 body.steak-article .article-art{z-index:0}
 body.steak-article[data-art="steak"] .articlehead h1{max-width:54%;font-size:clamp(50px,7vw,115px)}
 @media(max-width:760px){body.steak-article[data-art="steak"] .articlehead h1{max-width:100%;font-size:clamp(46px,10vw,78px)}}
+
+/* Dark-only brand balance: the primary accent remains red. Violet is reserved
+   for the original logo, selected technical states and secondary links. */
+body.steak-home,body.steak-article{--paper:#0b0a0a!important;--steak-bg:#0b0a0a!important;--ink:#f7f2ed!important;--sub:#bdb4ad!important;--violet:#b899f4!important;--steak-red:#f04438!important;--purple:#a487f4;--ember:#f1a15e;--dark:#0b0a0a!important;--hover-surface:#292321!important;--hover-ink:#fff6ed!important;--active-surface:#b92b24!important;--active-ink:#fff!important;color-scheme:dark}
+body.steak-home .button,body.steak-article .button{background:#d8332b;border-color:#d8332b;color:#fff}
+body.steak-home .button:hover,body.steak-article .button:hover{background:#b72923;color:#fff}
+body.steak-home .navlinks a[aria-current=page],body.steak-article .navlinks a[aria-current=page]{color:var(--steak-red)}
+body.steak-home .intro-film,body.steak-home .film,body.steak-home .film video{background:#0b0a0a}
+body.steak-home .theme-switch,body.steak-article .theme-switch{display:none!important}
