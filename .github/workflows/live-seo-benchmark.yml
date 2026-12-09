@@ -15,7 +15,7 @@ jobs:
       matrix:
         page: [home, engineering, roadmap, computer-use, ai-harness, watch]
         device: [mobile, desktop]
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/setup-node@v4
         with:
@@ -44,7 +44,7 @@ jobs:
           path: reports/
   live-transport:
     if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - name: Test HTTP and media byte ranges
         run: |
@@ -73,14 +73,14 @@ jobs:
       fail-fast: false
       matrix:
         profile: [low-mobile, mid-mobile, tablet, desktop, large-desktop]
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
       - run: npm install --no-save playwright@1.56.1
-      - run: npx playwright install --with-deps chromium
+      - run: google-chrome --version
       - name: Verify rendered pages and measure animation
         env:
           PROFILE: ${{ matrix.profile }}

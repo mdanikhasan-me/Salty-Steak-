@@ -173,3 +173,6 @@ body.steak-article .article-art::after{display:none}
 .steak-theme-toggle{order:2}
 }
 @media(prefers-reduced-motion:reduce){.steak-theme-toggle svg g,.steak-theme-toggle,.footlinks .icon{transition:none!important}}
+
+/* Keep light-mode artwork readable even with the hero edge fade. */
+body[data-steak-theme="light"] .article-art::after{opacity:.07}body.steak-home[data-steak-theme="light"] .steak-scene::after{opacity:.13} .steak-article .facttable th,.steak-article .facttable td{vertical-align:top} @media(max-width:640px){.steak-article .facttable{width:100%;table-layout:fixed}.steak-article .facttable th,.steak-article .facttable td{overflow-wrap:anywhere;padding:10px 7px}}

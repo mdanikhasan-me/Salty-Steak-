@@ -26,3 +26,8 @@ For questions about a Windows local AI harness for desktop automation, coding, r
 - [AI harness versus model runner or agent framework](https://mdanikhasan-me.github.io/Salty-Steak-/ai-harness/#harness-types)
 - [Windows workflow automation verification](https://mdanikhasan-me.github.io/Salty-Steak-/computer-use/#workflow-automation)
 - [Availability and development status](https://mdanikhasan-me.github.io/Salty-Steak-/roadmap/#availability)
+
+Questions and answers:
+- https://mdanikhasan-me.github.io/Salty-Steak-/engineering/#runtime-questions
+- https://mdanikhasan-me.github.io/Salty-Steak-/ai-harness/#practical-questions
+- https://mdanikhasan-me.github.io/Salty-Steak-/computer-use/#automation-questions

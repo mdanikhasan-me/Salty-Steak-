@@ -2,7 +2,7 @@ import {chromium} from "playwright";
 import fs from "node:fs";
 const profile=process.env.PROFILE||"desktop";
 const configs={"low-mobile":[360,800,6,true],"mid-mobile":[390,844,4,true],"tablet":[768,1024,2,true],"desktop":[1440,900,1,false],"large-desktop":[1920,1080,1,false]};
-const [width,height,cpu,mobile]=configs[profile],browser=await chromium.launch({headless:true,args:["--no-sandbox"]});
+const [width,height,cpu,mobile]=configs[profile],browser=await chromium.launch({channel:"chrome",headless:true,args:["--no-sandbox","--enable-unsafe-swiftshader"]});
 const base="https://mdanikhasan-me.github.io/Salty-Steak-/";
 fs.mkdirSync("browser-reports",{recursive:true});let failed=0;const all=[];
 for(const slug of ["","engineering/","roadmap/","computer-use/","ai-harness/","watch/"]){
@@ -18,7 +18,7 @@ if(r.layout.scrollWidth>r.layout.viewport+2)throw Error("horizontal overflow");
 if(mobile&&r.layout.headingBox.bottom>r.layout.art.y+2)throw Error("mobile art overlap");
 await page.screenshot({path:"browser-reports/"+name+"-dark.png"});
 r.motion=await page.evaluate(()=>new Promise(resolve=>{const times=[],start=performance.now();let last=start;function tick(t){times.push(t-last);last=t;if(t-start<1800)requestAnimationFrame(tick);else{times.sort((a,b)=>a-b);resolve({samples:times.length,medianFrameMs:times[Math.floor(times.length*.5)],p95FrameMs:times[Math.floor(times.length*.95)],longTasks:window.longTasks,estimatedRafFps:1000/(times.reduce((a,b)=>a+b,0)/times.length)})}}requestAnimationFrame(tick)}));
-await page.locator("[data-theme-toggle]").click();await page.waitForFunction(()=>document.body.dataset.steakTheme==="light");await page.screenshot({path:"browser-reports/"+name+"-light.png"});await page.reload({waitUntil:"domcontentloaded"});await page.waitForFunction(()=>document.body.dataset.steakTheme==="light");r.themePersistence=true;
+await page.locator("[data-theme-toggle]").click();await page.waitForFunction(()=>document.body.dataset.steakTheme==="light");await page.screenshot({path:"browser-reports/"+name+"-light.png"});await page.reload({waitUntil:"domcontentloaded"});await page.waitForFunction(()=>document.body.dataset.steakTheme==="light");r.themePersistence=true; r.artStats=await page.evaluate(()=>window.steakArtStats||null); if(name==="home"){await page.locator(".steak-gallery-viewport").scrollIntoViewIfNeeded(); await page.waitForFunction(()=>document.querySelector(".steak-gallery-viewport")?.dataset.mesh==="true",null,{timeout:20000});r.galleryMesh=true;}
 if(errors.length)throw Error("JavaScript exception");
 r.pass=true;
 }catch(e){r.pass=false;r.failure=String(e);failed++;try{await page.screenshot({path:"browser-reports/"+name+"-failure.png"})}catch{}}
