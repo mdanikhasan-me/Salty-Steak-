@@ -4,7 +4,7 @@
   <h1>Salty Steak</h1>
 
   <p>A local-first Windows AI desktop harness for local models, research, coding and computer use.</p>
-  <p>By MD Anik Hasan (Sawlper) · <a href="https://mdanikhasan-me.github.io/Salty-Steak-/">Project website</a> · <a href="https://mdanikhasan.com/">Portfolio</a></p>
+  <p>By MD Anik Hasan (Sawlper) · <a href="https://mdanikhasan-me.github.io/Salty-Steak-/">Project website</a> · <a href="https://mdanikhasan.com/lab/salty-potato-ai/">How I built Salty Steak</a></p>
 
   <p>
     <img alt="Windows" src="https://img.shields.io/badge/Windows-Desktop-7460DB?style=flat-square&logo=windows11&logoColor=white">
@@ -36,6 +36,8 @@ Salty Steak is a local-first AI harness and Windows desktop application for runn
 ## Run the agent evaluation kit
 
 [Download the benchmark kit](https://mdanikhasan-me.github.io/Salty-Steak-/benchmarks/) to test eight synthetic file tasks with your own AI agent. The Python checker verifies exact file outputs and unexpected files, without executing agent-generated code or calling an AI service. The kit is not a published performance result for the private Salty Steak application.
+
+In the first task, the agent has to add two paid orders (12 and 8) and skip a pending one (40). A total of 20 still fails if the agent edits the original CSV. I use examples like this to [plan and test AI workflows](https://mdanikhasan.com/services/ai-automation/).
 
 ## Why I started
 
